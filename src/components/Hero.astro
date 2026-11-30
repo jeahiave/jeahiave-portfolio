@@ -1,0 +1,431 @@
+---
+import { Image } from 'astro:assets';
+import { Icon } from 'astro-icon/components';
+import heroImage from '../assets/portfolio-hero-Image.png';
+import { heroContent, publicContact } from '../data/profile';
+
+const stack = [
+  { icon: 'simple-icons:python', label: 'Python' },
+  { icon: 'simple-icons:postgresql', label: 'PostgreSQL' },
+  { icon: 'simple-icons:pandas', label: 'Pandas' },
+  { icon: 'simple-icons:polars', label: 'Polars' },
+  { icon: 'simple-icons:numpy', label: 'NumPy' },
+  { icon: 'simple-icons:scikitlearn', label: 'scikit-learn' },
+  { icon: 'simple-icons:sqlalchemy', label: 'SQLAlchemy' },
+  { icon: 'simple-icons:sqlite', label: 'SQLite' },
+  { icon: 'simple-icons:apacheparquet', label: 'Parquet' },
+  { icon: 'simple-icons:githubactions', label: 'GitHub Actions' },
+  { icon: 'simple-icons:jupyter', label: 'Jupyter' },
+  { icon: 'simple-icons:nextdotjs', label: 'Next.js' },
+  { icon: 'simple-icons:react', label: 'React' },
+  { icon: 'simple-icons:astro', label: 'Astro' },
+  { icon: 'simple-icons:tailwindcss', label: 'Tailwind CSS' },
+  { icon: 'simple-icons:wordpress', label: 'WordPress' },
+  { icon: 'simple-icons:googleanalytics', label: 'Google Analytics' },
+  { icon: 'simple-icons:canva', label: 'Canva' },
+];
+
+// Real figures from the published case studies (PORTFOLIO-PROFILE §10).
+const metrics = [
+  { value: '1M', label: 'configurable rows', source: 'ProMarketa Systems', pos: 'm1 metric--gloss' },
+  { value: '0.685', label: 'untouched test ROC-AUC', source: 'Churn model', pos: 'm2' },
+  { value: '30h', label: 'freshness SLA', source: 'Four ETL Pipelines', pos: 'm3' },
+];
+
+const facts = [
+  { count: null, display: 'MSc', label: 'Business Analytics, University of Ghana · 2025' },
+  { count: 10, suffix: '+', label: 'years of professional writing' },
+  { count: 7, suffix: '+', label: 'years of business communication & SME advisory' },
+  { count: 4, suffix: '', label: 'published data & web case studies' },
+];
+
+const [lineA, lineB] = [heroContent.headline.slice(0, 3), heroContent.headline.slice(3)];
+const ctaClass = { primary: 'btn-primary', light: 'btn-light', ghost: 'btn-ghost' } as const;
+---
+
+<section id="hero" class="hero">
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="hero-glow" aria-hidden="true"></div>
+
+  <svg class="flow" viewBox="0 0 1440 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="flow-g" x1="0" x2="1">
+        <stop offset="0" stop-color="#02f7ba" stop-opacity="0" />
+        <stop offset=".5" stop-color="#02f7ba" stop-opacity=".55" />
+        <stop offset="1" stop-color="#f5ffa1" stop-opacity="0" />
+      </linearGradient>
+    </defs>
+    <g fill="none" stroke="url(#flow-g)" stroke-width="1.2">
+      <path class="flow-path" style="--t:9s" d="M-20 140 C 300 140, 420 360, 720 380 S 1180 300, 1460 320" />
+      <path class="flow-path" style="--t:11s" d="M-20 300 C 260 300, 460 390, 720 400 S 1160 520, 1460 500" />
+      <path class="flow-path" style="--t:13s" d="M-20 520 C 320 520, 440 420, 720 410 S 1200 640, 1460 660" />
+      <path class="flow-path" style="--t:10s" d="M-20 680 C 300 690, 480 440, 720 420 S 1140 180, 1460 160" />
+    </g>
+  </svg>
+
+  <div class="shell hero-grid">
+    <div class="hero-copy">
+      <h1 class="hero-title" aria-label={heroContent.headline.map((s) => s.text).join('')}>
+        <span class="rise-line" aria-hidden="true">
+          <span style="--d:180ms">
+            {lineA.map((s) => ('accent' in s && s.accent ? <em>{s.text}</em> : s.text))}
+          </span>
+        </span>
+        <span class="rise-line" aria-hidden="true">
+          <span style="--d:300ms">
+            {lineB.map((s) => ('accent' in s && s.accent ? <em>{s.text}</em> : s.text))}
+          </span>
+        </span>
+      </h1>
+
+      <p class="hero-intro fade-up" style="--d:520ms">
+        <strong>{publicContact.fullName}</strong> — {heroContent.intro}
+      </p>
+
+      <div class="hero-ctas fade-up" style="--d:640ms">
+        {heroContent.ctas.map((cta) => (
+          <a href={cta.href} class={`btn ${ctaClass[cta.variant]}`}>
+            {cta.label}
+            {cta.variant === 'primary' && (
+              <svg class="arrow-r" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+            )}
+          </a>
+        ))}
+      </div>
+
+      <ul class="hero-meta fade-up" style="--d:760ms" aria-label="Location and handles">
+        <li><Icon name="lucide:map-pin" aria-hidden="true" />{publicContact.location}</li>
+        <li><Icon name="lucide:clock" aria-hidden="true" />{publicContact.timezone}</li>
+        <li class="mono">{publicContact.handles.join(' / ')}</li>
+      </ul>
+    </div>
+
+    <div class="hero-visual fade-up" style="--d:250ms">
+      <div class="stage">
+        <svg class="orbits" viewBox="0 0 400 400" aria-hidden="true">
+          <circle class="orbit o1" cx="200" cy="200" r="190" />
+          <circle class="orbit o2" cx="200" cy="200" r="160" />
+          <circle class="orbit-node n1" cx="200" cy="10" r="3.5" />
+          <circle class="orbit-node n2" cx="360" cy="200" r="3" />
+        </svg>
+        <Image
+          src={heroImage}
+          alt={`Portrait of ${publicContact.fullName}`}
+          class="portrait"
+          widths={[420, 640, 860]}
+          sizes="(max-width: 768px) 78vw, 440px"
+          loading="eager"
+          fetchpriority="high"
+        />
+        {metrics.map((m, i) => (
+          <div class={`metric ${m.pos}`} style={`--d:${900 + i * 160}ms`}>
+            <span class="metric-value">{m.value}</span>
+            <span class="metric-label">{m.label}</span>
+            <span class="metric-source">{m.source}</span>
+          </div>
+        ))}
+        <div class="metric metric--gloss metric-avail m4" style="--d:1380ms">
+          <span class="avail-head"><span class="status-dot" aria-hidden="true"></span>Available</span>
+          <span class="avail-text">Remote &amp; International Roles, Contracts and Partnerships</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="shell">
+    <dl class="facts">
+      {facts.map((f, i) => (
+        <div class="fact" data-reveal style={`--d:${i * 90}ms`}>
+          <dt class="fact-value">
+            {f.count === null ? f.display : <span data-count={f.count} data-suffix={f.suffix}>{`${f.count}${f.suffix}`}</span>}
+          </dt>
+          <dd class="fact-label">{f.label}</dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+
+  <div class="marquee" aria-label="Tools I work with">
+    <div class="marquee-track">
+      {[0, 1].map((copy) => (
+        <ul class="marquee-group" aria-hidden={copy === 1 ? 'true' : undefined}>
+          {stack.map((t) => (
+            <li><Icon name={t.icon} aria-hidden="true" /><span>{t.label}</span></li>
+          ))}
+        </ul>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding-top: calc(var(--header-h) + clamp(1.25rem, 3.5vw, 2.5rem));
+    background: radial-gradient(120% 80% at 70% 0%, #0d2419 0%, var(--ink-900) 55%);
+    color: var(--tx-hi);
+  }
+
+  .hero-glow {
+    position: absolute;
+    z-index: -1;
+    top: 10%;
+    right: -10%;
+    width: 60vw;
+    height: 60vw;
+    max-width: 900px;
+    max-height: 900px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(2, 247, 186, 0.12), transparent 62%);
+    filter: blur(20px);
+    pointer-events: none;
+    animation: breathe 9s ease-in-out infinite;
+  }
+  @keyframes breathe { 50% { transform: scale(1.08); opacity: 0.75; } }
+
+  /* Desktop: hero fills the first screen so the stack marquee sits on the fold */
+  @media (min-width: 960px) {
+    .hero { display: flex; flex-direction: column; min-height: 100svh; }
+    .hero-grid { flex: 1; align-content: center; }
+    .hero-grid { grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr) !important; }
+    .hero :global(.fact-value) { font-size: clamp(1.75rem, min(4vw, 5.2svh), 2.75rem); }
+  }
+  /* Short laptop screens (e.g. 1366×768): tighten so the marquee still lands on the fold */
+  @media (min-width: 960px) and (max-height: 820px) {
+    .hero { padding-top: calc(var(--header-h) + 0.75rem); }
+    .hero-title { font-size: clamp(2.1rem, min(4.2vw, 5.9svh), 3.85rem); }
+    .hero-intro { font-size: 0.98rem; line-height: 1.6; }
+    .hero :global(.fact) { padding-top: 0.55rem; padding-bottom: 0.5rem; }
+    .hero :global(.facts) { margin-top: 1.1rem; }
+  }
+
+  .flow { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; opacity: 0.55; pointer-events: none; }
+  .flow-path { stroke-dasharray: 2 14; animation: flow var(--t) linear infinite; }
+  @keyframes flow { to { stroke-dashoffset: -320; } }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(2.5rem, 6vw, 4rem);
+    align-items: center;
+  }
+  @media (min-width: 960px) {
+    .hero-grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); }
+  }
+
+
+  .hero-title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(2.1rem, min(4.4vw, 6.6svh), 3.85rem);
+    line-height: 1.04;
+    letter-spacing: -0.045em;
+    color: var(--tx-hi);
+  }
+  .hero-title em {
+    font-style: normal;
+    color: var(--cream);
+  }
+
+  .hero-intro {
+    max-width: 68ch;
+    margin: clamp(1rem, 2.6svh, 1.75rem) 0 0;
+    color: var(--tx-mid);
+    font-size: clamp(1rem, 1.3vw, 1.125rem);
+    line-height: 1.65;
+  }
+  .hero-intro strong { color: var(--tx-hi); font-weight: 600; }
+
+  .hero-ctas { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: clamp(1.25rem, 3.4svh, 2.25rem); }
+
+  .hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    margin: clamp(1rem, 2.8svh, 2rem) 0 0;
+    padding: 0;
+    list-style: none;
+    color: var(--tx-lo);
+    font-size: 0.9rem;
+  }
+  .hero-meta li { display: inline-flex; align-items: center; gap: 0.45rem; }
+  .hero-meta :global(svg) { width: 1rem; height: 1rem; color: var(--mint); }
+  .hero-meta .mono { font-size: 0.82rem; }
+
+  .hero-visual { display: flex; justify-content: center; }
+  .stage {
+    position: relative;
+    width: min(78vw, 440px, 52svh);
+    aspect-ratio: 4 / 5;
+  }
+  .stage::before {
+    content: '';
+    position: absolute;
+    inset: 12% 6% 0;
+    border-radius: 50%;
+    background: radial-gradient(circle at 50% 40%, rgba(2, 247, 186, 0.18), transparent 65%);
+    filter: blur(8px);
+  }
+  .portrait {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    /* the source has a black background — lighten blends it into the page */
+    mix-blend-mode: lighten;
+    -webkit-mask-image: linear-gradient(180deg, #000 78%, transparent 100%);
+    mask-image: linear-gradient(180deg, #000 78%, transparent 100%);
+  }
+  .orbits {
+    position: absolute;
+    left: 50%;
+    top: 2%;
+    width: 118%;
+    transform: translateX(-50%);
+    overflow: visible;
+    animation: spin 60s linear infinite;
+  }
+  .orbit { fill: none; stroke: rgba(255, 255, 255, 0.09); stroke-width: 1; }
+  .orbit.o1 { stroke-dasharray: 2 8; }
+  .orbit.o2 { stroke: rgba(2, 247, 186, 0.14); }
+  .orbit-node { fill: var(--mint); filter: drop-shadow(0 0 6px var(--mint)); }
+  .orbit-node.n2 { fill: var(--cream); filter: drop-shadow(0 0 6px var(--cream)); }
+  @keyframes spin { to { transform: translateX(-50%) rotate(360deg); } }
+
+  .metric {
+    position: absolute;
+    z-index: 2;
+    display: grid;
+    gap: 0.1rem;
+    min-width: 9.5rem;
+    padding: 0.75rem 0.95rem;
+    border: 1px solid var(--line-d-strong);
+    border-radius: var(--sq);
+    corner-shape: squircle;
+    background: rgba(10, 26, 20, 0.72);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.8);
+    animation: fade-up 900ms var(--ease-out) both, bob 7s ease-in-out infinite;
+    animation-delay: var(--d), calc(var(--d) + 900ms);
+  }
+  .metric-value { font-family: var(--font-display); font-weight: 700; font-size: 1.35rem; line-height: 1.1; color: var(--cream); letter-spacing: -0.02em; }
+  .metric-label { font-size: 0.86rem; color: var(--tx-hi); line-height: 1.3; }
+  .metric-source { font-family: var(--font-mono); font-size: 0.76rem; color: var(--mint); }
+  .m1 { top: 18%; left: -14%; }
+  .m2 { top: 44%; right: -3%; animation-duration: 900ms, 8s; }
+  .m3 { bottom: 10%; left: -6%; animation-duration: 900ms, 9s; }
+  .m4 { bottom: -4%; right: 2%; max-width: 15rem; animation-duration: 900ms, 10s; }
+  .metric-avail { gap: 0.3rem; }
+  .avail-head { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.82rem; font-weight: 600; }
+  .avail-text { font-size: 0.86rem; line-height: 1.4; }
+
+  .metric--gloss {
+    border-color: var(--gloss-bd);
+    background: var(--gloss-bg);
+    box-shadow: var(--gloss-shadow);
+    -webkit-backdrop-filter: blur(14px) saturate(160%);
+    backdrop-filter: blur(14px) saturate(160%);
+  }
+  .metric--gloss .metric-value { color: var(--gloss-green); }
+  .metric--gloss .metric-label,
+  .metric--gloss .avail-text { color: var(--gloss-ink); }
+  .metric--gloss .metric-source,
+  .metric--gloss .avail-head { color: var(--gloss-green); }
+  .metric--gloss .status-dot,
+  .metric--gloss .status-dot::after { background: #10875c; }
+  @keyframes bob { 50% { transform: translateY(-8px); } }
+
+  /* Phones: portrait sits between the intro and the CTAs. display: contents
+     lifts the copy's children into the hero grid so they can be reordered
+     around .hero-visual without duplicating markup. */
+  @media (max-width: 767px) {
+    .hero-grid { gap: 0; }
+    .hero-copy { display: contents; }
+    .hero-title { order: 1; }
+    .hero-intro { order: 2; }
+    .hero-visual { order: 3; margin-top: 1.75rem; }
+    .hero-ctas { order: 4; margin-top: 2.5rem; }
+    .hero-meta { order: 5; }
+
+    .hero-ctas { flex-wrap: nowrap; gap: 0.4rem; }
+    .hero-ctas .btn {
+      flex: 1 1 auto;
+      min-width: 0;
+      min-height: 2.5rem;
+      padding: 0.55rem 0.6rem;
+      gap: 0.3rem;
+      font-size: clamp(0.72rem, 3.3vw, 0.84rem);
+      border-radius: var(--sq-sm);
+    }
+    .hero-ctas .btn svg { width: 0.95em; height: 0.95em; }
+
+    .hero .facts { display: none; }
+    .hero .marquee { margin-top: 2rem; }
+  }
+
+  @media (max-width: 640px) {
+    .metric { min-width: 0; padding: 0.55rem 0.7rem; }
+    .metric-value { font-size: 1.05rem; }
+    .metric-label { font-size: 0.7rem; }
+    .metric-source { display: none; }
+    .m1 { left: -4%; }
+    .m2 { right: -4%; }
+    .m3 { left: 0; }
+    .m4 { right: -2%; bottom: -6%; max-width: 11.5rem; }
+    .avail-text { font-size: 0.74rem; }
+  }
+
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin: clamp(1.5rem, 3vw, 2.25rem) 0 0;
+    padding: 0.2rem 0.5rem;
+    border: 1px solid var(--gloss-bd);
+    border-radius: var(--radius-lg);
+    corner-shape: squircle;
+    background: var(--gloss-bg);
+    box-shadow: var(--gloss-shadow);
+    -webkit-backdrop-filter: blur(16px) saturate(160%);
+    backdrop-filter: blur(16px) saturate(160%);
+  }
+  @media (min-width: 900px) { .facts { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .fact { padding: 0.75rem 1.1rem 0.65rem; }
+  .fact-value { font-family: var(--font-display); font-weight: 700; font-size: clamp(2rem, 4vw, 2.75rem); line-height: 1; letter-spacing: -0.04em; color: var(--gloss-green); }
+  .fact-label { margin: 0.4rem 0 0; color: var(--gloss-soft); font-size: calc(0.9rem + 1px); line-height: 1.4; }
+
+  .marquee {
+    margin-top: clamp(0.75rem, 1.5vw, 1.25rem);
+    padding-block: 1.1rem;
+    border-block: 1px solid var(--line-d);
+    background: rgba(255, 255, 255, 0.015);
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  }
+  .marquee-track { display: flex; width: max-content; animation: marquee 55s linear infinite; }
+  .marquee:hover .marquee-track { animation-play-state: paused; }
+  .marquee-group { display: flex; gap: 2.5rem; margin: 0; padding: 0 1.25rem; list-style: none; }
+  .marquee-group li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    color: var(--tx-lo);
+    font-family: var(--font-display);
+    font-size: 0.95rem;
+    font-weight: 500;
+    white-space: nowrap;
+    transition: color 200ms ease;
+  }
+  .marquee-group li:hover { color: var(--tx-hi); }
+  .marquee-group :global(svg) { width: 1.25rem; height: 1.25rem; }
+  @keyframes marquee { to { transform: translateX(-50%); } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .flow, .orbits, .hero-glow { animation: none; }
+    .marquee-track { animation: none; }
+  }
+</style>

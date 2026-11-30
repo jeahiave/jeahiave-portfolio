@@ -1,0 +1,121 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import SiteHead from '../components/SiteHead.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  noindex?: boolean;
+}
+
+const {
+  title = 'Joshua Elikplim Ahiave — Data Engineer & Business Analyst',
+  description,
+  image,
+  noindex,
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <SiteHead title={title} description={description} image={image} noindex={noindex} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="scroll-progress" aria-hidden="true"></div>
+    <Header />
+    <slot />
+
+    <script>
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // Reveal on scroll
+      const revealTargets = document.querySelectorAll<HTMLElement>('[data-reveal]');
+      if (reduceMotion || !('IntersectionObserver' in window)) {
+        revealTargets.forEach((el) => el.classList.add('is-in'));
+      } else {
+        const io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (!entry.isIntersecting) return;
+              entry.target.classList.add('is-in');
+              io.unobserve(entry.target);
+            });
+          },
+          { rootMargin: '0px 0px -8% 0px', threshold: 0.12 },
+        );
+        revealTargets.forEach((el) => io.observe(el));
+      }
+
+      // Count-up numbers: <span data-count="10" data-suffix="+">
+      const counters = document.querySelectorAll<HTMLElement>('[data-count]');
+      const runCount = (el: HTMLElement) => {
+        const target = Number(el.dataset.count);
+        const suffix = el.dataset.suffix ?? '';
+        if (reduceMotion || !Number.isFinite(target)) {
+          el.textContent = `${target}${suffix}`;
+          return;
+        }
+        const start = performance.now();
+        const duration = 1400;
+        const tick = (now: number) => {
+          const t = Math.min(1, (now - start) / duration);
+          const eased = 1 - Math.pow(1 - t, 4);
+          el.textContent = `${Math.round(target * eased)}${suffix}`;
+          if (t < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      };
+      if ('IntersectionObserver' in window) {
+        const countIO = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (!entry.isIntersecting) return;
+              runCount(entry.target as HTMLElement);
+              countIO.unobserve(entry.target);
+            });
+          },
+          { threshold: 0.6 },
+        );
+        counters.forEach((el) => countIO.observe(el));
+      } else {
+        counters.forEach(runCount);
+      }
+
+      // Pointer spotlight on cards
+      if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        document.querySelectorAll<HTMLElement>('[data-spotlight]').forEach((card) => {
+          card.addEventListener('pointermove', (e) => {
+            const r = card.getBoundingClientRect();
+            card.style.setProperty('--mx', `${e.clientX - r.left}px`);
+            card.style.setProperty('--my', `${e.clientY - r.top}px`);
+          });
+        });
+      }
+
+      // Scroll progress + timeline fill
+      const bar = document.querySelector<HTMLElement>('.scroll-progress');
+      const timeline = document.querySelector<HTMLElement>('[data-timeline]');
+      let ticking = false;
+      const onScroll = () => {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(() => {
+          const max = document.documentElement.scrollHeight - window.innerHeight;
+          bar?.style.setProperty('--p', String(max > 0 ? window.scrollY / max : 0));
+          if (timeline) {
+            const r = timeline.getBoundingClientRect();
+            const p = Math.min(1, Math.max(0, (window.innerHeight * 0.6 - r.top) / r.height));
+            timeline.style.setProperty('--fill', String(p));
+          }
+          ticking = false;
+        });
+      };
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+    </script>
+  </body>
+</html>

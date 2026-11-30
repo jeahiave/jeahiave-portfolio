@@ -1,0 +1,288 @@
+---
+import '../styles/global.css';
+import Layout from './Layout.astro';
+import { caseStudyMeta } from '../data/profile';
+import type { CollectionEntry } from 'astro:content';
+
+type TocHeading = { depth: number; slug: string; text: string };
+type TocItem = TocHeading & { children: TocItem[] };
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+  Content: any;
+  headings: TocHeading[];
+}
+
+const { project, Content, headings } = Astro.props;
+const { title, tags, repoUrl, websiteUrl, tagline, description, coverImage, thumbnail } = project.data;
+const meta = caseStudyMeta[project.id];
+const socialImage = coverImage || thumbnail;
+
+const headingSlugs = new Set(headings.map((h) => h.slug));
+const tagTargetSlugs: Record<string, string> = {
+  PYTHON: '2-the-technical-approach',
+  'SCIKIT-LEARN': '21-imputation-strategy',
+  XGBOOST: '23-modeling',
+  SHAP: '23-modeling',
+};
+
+function buildHierarchy(source: TocHeading[]): TocItem[] {
+  const roots: TocItem[] = [];
+  const stack: TocItem[] = [];
+
+  for (const heading of source) {
+    if (heading.depth > 2) continue;
+
+    const item: TocItem = { ...heading, children: [] };
+    while (stack.length && stack[stack.length - 1].depth >= item.depth) stack.pop();
+
+    const parent = stack[stack.length - 1];
+    if (parent) parent.children.push(item);
+    else roots.push(item);
+
+    stack.push(item);
+  }
+
+  return roots;
+}
+
+const tocItems = buildHierarchy(headings);
+---
+
+<Layout title={`${title} | jeahiave.dev`} description={description || tagline} image={socialImage}>
+  <div class="project-page">
+    <header class="page-header">
+      <div class="bg-grid" aria-hidden="true"></div>
+      <div class="page-header-inner">
+        <a href="/#projects" class="back">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6" /></svg>
+          All case studies
+        </a>
+        {meta && (
+          <p class="page-kicker fade-up">
+            <span>{meta.category}</span>
+            {meta.label && <span class="page-label">{meta.label}</span>}
+          </p>
+        )}
+        <h1 class="page-title fade-up" style="--d:80ms">{title}</h1>
+        {tagline && <p class="page-tagline fade-up" style="--d:160ms">{tagline}</p>}
+        <ul class="tags fade-up" style="--d:240ms">
+          {tags.map((tag) => {
+            const targetSlug = tagTargetSlugs[tag.toUpperCase()];
+            return (
+              <li>
+                {targetSlug && headingSlugs.has(targetSlug) ? (
+                  <a class="tag-link" href={`#${targetSlug}`}>{tag}</a>
+                ) : (
+                  <span class="tag-chip">{tag}</span>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    </header>
+
+    <nav class="toc-banner" aria-label="Case study contents" data-toc>
+      <div class="toc-inner">
+        <details class="toc-details" open>
+        <summary class="toc-summary">Contents</summary>
+        <ol class="toc-list">
+          {tocItems.map((item) => (
+            <li>
+              <a class="toc-link" data-toc-link href={`#${item.slug}`}>{item.text}</a>
+              {item.children.length > 0 && (
+                <ol class="toc-children">
+                  {item.children.map((child) => (
+                    <li>
+                      <a class="toc-link toc-child-link" data-toc-link href={`#${child.slug}`}>
+                        {child.text}
+                      </a>
+                    </li>
+                  ))}
+                </ol>
+              )}
+            </li>
+          ))}
+        </ol>
+        </details>
+      </div>
+    </nav>
+
+    <main id="main" class="article-wrap">
+      <article class="prose"><Content /></article>
+      {(repoUrl || websiteUrl) && (
+        <footer class="repo-link">
+          <p>
+            {repoUrl && <a href={repoUrl} target="_blank" rel="noopener noreferrer">View source on GitHub ↗</a>}
+            {repoUrl && websiteUrl && <span> · </span>}
+            {websiteUrl && <a href={websiteUrl} target="_blank" rel="noopener noreferrer">Visit live website ↗</a>}
+          </p>
+        </footer>
+      )}
+    </main>
+  </div>
+
+  <script>
+    document.querySelectorAll<HTMLAnchorElement>('.prose a[href^="http://"], .prose a[href^="https://"]').forEach((a) => {
+      const rel = new Set((a.getAttribute('rel') ?? '').split(/\s+/).filter(Boolean));
+      rel.add('noopener');
+      rel.add('noreferrer');
+      a.setAttribute('rel', Array.from(rel).join(' '));
+    });
+
+    const toc = document.querySelector<HTMLElement>('[data-toc]');
+    // Collapse the contents bar by default on small screens so it doesn't cover the article.
+    if (window.innerWidth < 700) toc?.querySelector('details')?.removeAttribute('open');
+    const links = Array.from(toc?.querySelectorAll<HTMLAnchorElement>('[data-toc-link]') ?? []);
+    const targets = links
+      .map((link) => document.getElementById(decodeURIComponent(link.hash.slice(1))))
+      .filter((heading): heading is HTMLElement => heading instanceof HTMLElement);
+
+    if (toc && targets.length) {
+      const syncActiveLink = () => {
+        const marker = window.innerHeight * 0.3;
+        const active = targets.filter((heading) => heading.getBoundingClientRect().top <= marker).at(-1) ?? targets[0];
+
+        links.forEach((link) => {
+          const isActive = decodeURIComponent(link.hash.slice(1)) === active.id;
+          link.classList.toggle('is-active', isActive);
+          if (isActive) link.setAttribute('aria-current', 'location');
+          else link.removeAttribute('aria-current');
+        });
+      };
+
+      const observer = new IntersectionObserver(syncActiveLink, {
+        rootMargin: '-10% 0px -70% 0px',
+        threshold: 0,
+      });
+      targets.forEach((heading) => observer.observe(heading));
+      syncActiveLink();
+    }
+  </script>
+</Layout>
+
+<style>
+  .project-page { min-height: 100vh; background: var(--paper); color: var(--ink-text); }
+  .page-header-inner, .toc-inner, .article-wrap { width: min(100% - 2 * var(--gutter), 900px); margin-inline: auto; }
+
+  .page-header {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: calc(var(--header-h) + clamp(2.5rem, 6vw, 4.5rem)) 0 clamp(2.5rem, 5vw, 3.5rem);
+    background: radial-gradient(110% 90% at 80% 0%, #0f2a1f 0%, var(--ink-900) 60%);
+    color: var(--tx-hi);
+  }
+  .back { display: inline-flex; align-items: center; gap: 0.45rem; margin-bottom: 2rem; color: var(--tx-mid); font-family: var(--font-display); font-size: 0.92rem; font-weight: 500; text-decoration: none; transition: color 200ms ease, gap 250ms var(--ease-out); }
+  .back svg { width: 1rem; height: 1rem; }
+  .back:hover { color: var(--mint); gap: 0.65rem; }
+  .page-kicker { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem; margin: 0 0 1rem; color: var(--mint); font-size: 0.92rem; font-weight: 500; }
+  .page-label { padding: 0.15rem 0.6rem; border: 1px solid rgba(245, 255, 161, 0.35); border-radius: var(--sq-sm); corner-shape: squircle; color: var(--cream); font-size: 0.78rem; }
+  .page-title { margin: 0; color: var(--tx-hi); font: 700 clamp(2.1rem, 5vw, 3.5rem)/1.05 var(--font-display); letter-spacing: -0.04em; }
+  .page-tagline { max-width: 68ch; margin: 1.25rem 0 0; color: var(--tx-mid); font-size: 1.06rem; line-height: 1.7; }
+  .tags { display: flex; flex-wrap: wrap; gap: 0.45rem; list-style: none; padding: 0; margin: 1.75rem 0 0; }
+  .tag-link, .tag-chip { display: inline-block; padding: 0.3rem 0.75rem; border: 1px solid var(--line-d-strong); border-radius: var(--sq-sm); corner-shape: squircle; color: var(--tx-mid); font-size: 0.82rem; text-decoration: none; transition: border-color 200ms ease, color 200ms ease; }
+  .tag-link:hover { border-color: var(--mint); color: var(--tx-hi); }
+
+  .toc-banner { position: sticky; top: var(--header-h); z-index: 20; max-height: 48vh; overflow-y: auto; background: rgba(10, 26, 20, 0.94); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border-block: 1px solid var(--line-d); }
+  .toc-inner { padding-block: 0.85rem 1rem; }
+  .toc-summary { margin: 0 0 0.75rem; color: var(--tx-hi); font-family: var(--font-display); font-size: 0.92rem; font-weight: 600; cursor: pointer; list-style: none; display: flex; align-items: center; gap: 0.5rem; }
+  .toc-summary::-webkit-details-marker { display: none; }
+  .toc-summary::after { content: ''; width: 0.45rem; height: 0.45rem; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg) translateY(-2px); transition: transform 250ms ease; }
+  .toc-details:not([open]) .toc-summary { margin-bottom: 0; }
+  .toc-details:not([open]) .toc-summary::after { transform: rotate(-45deg); }
+  .toc-list, .toc-children { margin: 0; padding: 0; list-style: none; }
+  .toc-list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.4rem 1rem; }
+  .toc-link { display: block; border-left: 2px solid transparent; padding: 0.2rem 0.5rem; color: var(--tx-mid); font-size: 0.85rem; line-height: 1.4; text-decoration: none; transition: color 150ms ease, border-color 150ms ease; }
+  .toc-link:hover, .toc-link:focus-visible { color: #fff; }
+  .toc-link.is-active { border-left-color: var(--mint); color: #fff; }
+  .toc-children { margin: 0.15rem 0 0.15rem 0.55rem; }
+  .toc-child-link { font-size: 0.76rem; color: var(--tx-lo); }
+
+  .article-wrap { padding: clamp(2.5rem, 6vw, 4rem) 0 6rem; }
+  .prose { color: #1f2b25; font: 1.07rem/1.8 var(--font-body); }
+  .prose :global(h1), .prose :global(h2), .prose :global(h3), .prose :global(h4) { color: #0a1a14; font-family: var(--font-display); font-weight: 700; line-height: 1.2; scroll-margin-top: calc(var(--header-h) + 12rem); }
+  .prose :global(h1) { margin: 3rem 0 1.25rem; font-size: 2rem; }
+  .prose :global(h2) { margin: 3rem 0 1rem; font-size: 1.6rem; letter-spacing: -0.02em; }
+  .prose :global(h3) { margin: 2rem 0 0.75rem; font-size: 1.25rem; }
+  .prose :global(h4) { margin: 1.75rem 0 0.65rem; font-size: 1.1rem; }
+  .prose :global(p) { margin: 0 0 1.25rem; }
+  .prose :global(a) { color: var(--forest); text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+  .prose :global(ul), .prose :global(ol) { padding-left: 1.4rem; margin: 0 0 1.25rem; }
+  .prose :global(li) { margin-bottom: 0.4rem; }
+  .prose :global(img) { display: block; width: 100%; height: auto; margin: 2rem 0; border: 1px solid rgba(10, 26, 20, 0.14); border-radius: 0.5rem; }
+  .prose :global(blockquote) { margin: 1.5rem 0; border-left: 3px solid #003F27; padding: 0.25rem 0 0.25rem 1.25rem; color: #3a463f; font-style: italic; }
+  .prose :global(code) { border-radius: 4px; background: rgba(10, 26, 20, 0.07); padding: 0.15em 0.35em; font-size: 0.9em; }
+  .prose :global(pre) { overflow-x: auto; border-radius: 8px; background: #1a1a1a; padding: 1.25rem; color: #eee; font-size: 0.85rem; line-height: 1.5; }
+  .prose :global(pre code) { background: transparent; padding: 0; }
+  .prose :global(table) { width: 100%; margin: 1.5rem 0; border-collapse: collapse; font-size: 0.95rem; }
+  .prose :global(th), .prose :global(td) { border-bottom: 1px solid rgba(10, 26, 20, 0.15); padding: 0.65rem 0.75rem; text-align: left; }
+  .prose :global(th) { color: #0a1a14; font-weight: 600; }
+  .repo-link { margin-top: 5rem; border-top: 1px solid var(--line-l-strong); padding-top: 2rem; color: var(--ink-soft); text-align: center; }
+  .repo-link a { color: var(--forest); font-family: var(--font-display); font-weight: 600; text-decoration: none; }
+  .repo-link a:hover { text-decoration: underline; }
+
+
+  .prose :global(.promarketa-hero) { display: grid; grid-template-columns: 1fr 1.05fr; gap: 1rem; align-items: stretch; margin: 1.5rem 0 3rem; border: 1px solid rgba(10, 26, 20, 0.14); border-radius: 1rem; background: #0a1a14; padding: 1.25rem; color: #fff; overflow: hidden; }
+  .prose :global(.promarketa-hero-copy) { display: flex; flex-direction: column; justify-content: center; padding: clamp(0.5rem, 2vw, 1.5rem); }
+  .prose :global(.promarketa-eyebrow) { margin: 0 0 0.75rem; color: #b7e45c; font: 0.66rem/1.5 var(--font-mono); letter-spacing: 0.14em; }
+  .prose :global(.promarketa-hero h2) { margin: 0 0 0.75rem; color: #fff; font: 700 clamp(1.6rem, 3vw, 2.35rem)/1.1 var(--font-display); letter-spacing: -0.04em; }
+  .prose :global(.promarketa-hero-copy > p:not(.promarketa-eyebrow)) { max-width: 52ch; margin: 0 0 1.25rem; color: rgba(255,255,255,0.78); font-size: 0.98rem; line-height: 1.55; }
+  .prose :global(.promarketa-stat-grid) { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; }
+  .prose :global(.promarketa-stat-grid > div) { display: grid; grid-template-columns: auto 1fr; gap: 0.1rem 0.45rem; align-items: center; border: 1px solid rgba(183,228,92,0.2); border-radius: 0.65rem; background: rgba(255,255,255,0.06); padding: 0.65rem; }
+  .prose :global(.promarketa-stat-icon) { grid-row: span 2; display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; background: rgba(183,228,92,0.12); font-size: 1rem; }
+  .prose :global(.promarketa-stat-grid strong) { color: #f5ffa1; font: 700 1.05rem/1.1 var(--font-display); }
+  .prose :global(.promarketa-stat-grid small) { color: rgba(255,255,255,0.7); font: 0.62rem/1.3 var(--font-body); }
+  .prose :global(.promarketa-hero-art) { align-self: center; margin: 0; overflow: hidden; border-radius: 0.75rem; background: #f3f7f3; }
+  .prose :global(.promarketa-hero-art img) { width: 100%; height: auto; max-height: 20rem; margin: 0; border: 0; border-radius: 0; object-fit: contain; }
+  .prose :global(.promarketa-hero-art figcaption) { margin: 0; padding: 0.45rem 0.75rem; color: #5f7167; font: 0.65rem/1.4 var(--font-body); }
+  .prose :global(.promarketa-gallery) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin: 1.5rem 0 3rem; }
+  .prose :global(.promarketa-chart-card) { min-width: 0; margin: 0; overflow: hidden; border: 1px solid rgba(10,26,20,0.12); border-radius: 0.8rem; background: #fff; box-shadow: 0 8px 24px rgba(10,26,20,0.06); }
+  .prose :global(.promarketa-chart-card > a:first-child) { display: block; margin: 0; }
+  .prose :global(.promarketa-chart-card img) { display: block; width: 100%; aspect-ratio: 16 / 9; height: auto; margin: 0; border: 0; border-radius: 0; object-fit: cover; }
+  .prose :global(.promarketa-chart-card figcaption) { display: grid; gap: 0.35rem; padding: 0.9rem 1rem 1rem; color: #56675e; font-size: 0.78rem; line-height: 1.45; }
+  .prose :global(.promarketa-chart-card figcaption strong) { color: #10251b; font: 700 0.95rem/1.25 var(--font-display); }
+  .prose :global(.promarketa-chart-card .promarketa-fullsize) { justify-self: start; margin-top: 0.2rem; color: #075b3d; font: 600 0.7rem/1.4 var(--font-mono); text-decoration: none; }
+  .prose :global(.promarketa-chart-card .promarketa-fullsize:hover) { text-decoration: underline; text-underline-offset: 0.2em; }
+
+  @media (max-width: 700px) {
+    .toc-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.35rem 0.5rem; }
+    .toc-link { font-size: 0.78rem; }
+    .toc-child-link { font-size: 0.7rem; }
+    .article-wrap { padding-top: 2rem; }
+    .prose { font-size: 1rem; }
+    .prose :global(.promarketa-hero), .prose :global(.etl-hero) { grid-template-columns: 1fr; padding: 0.75rem; }
+    .prose :global(.promarketa-stat-grid) { grid-template-columns: 1fr; }
+    .prose :global(.etl-stat-grid) { grid-template-columns: 1fr; }
+    .prose :global(.promarketa-gallery) { grid-template-columns: 1fr; gap: 0.8rem; }
+    .prose :global(table) { display: block; overflow-x: auto; white-space: nowrap; }
+  }
+
+  .prose :global(.etl-hero) { display: grid; grid-template-columns: 1fr 1.05fr; gap: 1rem; align-items: center; margin: 1.5rem 0 3rem; border: 1px solid rgba(10, 26, 20, 0.14); border-radius: 1rem; background: #0a1a14; padding: 1.25rem; color: #fff; overflow: hidden; }
+  .prose :global(.etl-hero-copy) { display: flex; flex-direction: column; justify-content: center; padding: clamp(0.5rem, 2vw, 1.5rem); }
+  .prose :global(.etl-eyebrow) { margin: 0 0 0.75rem; color: #b7e45c; font: 0.66rem/1.5 var(--font-mono); letter-spacing: 0.14em; }
+  .prose :global(.etl-hero h2) { margin: 0 0 0.75rem; color: #fff; font: 700 clamp(1.6rem, 3vw, 2.35rem)/1.1 var(--font-display); letter-spacing: -0.04em; }
+  .prose :global(.etl-hero-copy > p:not(.etl-eyebrow)) { max-width: 52ch; margin: 0 0 1.25rem; color: rgba(255,255,255,0.78); font-size: 0.98rem; line-height: 1.55; }
+  .prose :global(.etl-stat-grid) { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; }
+  .prose :global(.etl-stat-grid > div) { display: grid; gap: 0.25rem; align-content: start; border: 1px solid rgba(183,228,92,0.2); border-radius: 0.65rem; background: rgba(255,255,255,0.06); padding: 0.65rem; }
+  .prose :global(.etl-stat-grid strong) { color: #f5ffa1; font: 700 0.88rem/1.2 var(--font-display); }
+  .prose :global(.etl-stat-grid small) { color: rgba(255,255,255,0.7); font: 0.62rem/1.3 var(--font-body); }
+  .prose :global(.etl-hero-art) { align-self: center; margin: 0; overflow: hidden; border-radius: 0.75rem; background: #06281c; }
+  .prose :global(.etl-hero-art img) { display: block; width: 100%; height: auto; max-height: 24rem; margin: 0; border: 0; border-radius: 0; object-fit: contain; }
+  .prose :global(.etl-hero-art figcaption) { margin: 0; padding: 0.45rem 0.75rem; color: #b6c9bd; font: 0.65rem/1.4 var(--font-body); }
+  .prose :global(.etl-flow-figure) { margin: 1.25rem 0 3rem; overflow: hidden; border: 1px solid rgba(10,26,20,0.12); border-radius: 0.8rem; background: #f5f8f3; }
+  .prose :global(.etl-flow-figure > a) { display: block; margin: 0; }
+  .prose :global(.etl-flow-figure img) { display: block; width: 100%; height: auto; margin: 0; border: 0; border-radius: 0; }
+  .prose :global(.etl-flow-figure figcaption), .prose :global(.etl-chart figcaption) { display: grid; gap: 0.3rem; margin: 0; padding: 0.85rem 1rem 1rem; color: #56675e; font-size: 0.78rem; line-height: 1.45; }
+  .prose :global(.etl-flow-figure figcaption strong), .prose :global(.etl-chart figcaption strong) { color: #10251b; font: 700 0.95rem/1.25 var(--font-display); }
+  .prose :global(.etl-chart) { margin: 1.25rem 0 3rem; overflow: hidden; border: 1px solid rgba(10,26,20,0.12); border-radius: 0.8rem; background: #f5f8f3; box-shadow: 0 8px 24px rgba(10,26,20,0.06); }
+  .prose :global(.etl-chart > a) { display: block; margin: 0; }
+  .prose :global(.etl-chart img) { display: block; width: 100%; height: auto; margin: 0; border: 0; border-radius: 0; object-fit: contain; }
+  .prose :global(.etl-chart figcaption span) { color: #56675e; }
+
+  @media (max-width: 700px) {
+    .prose :global(.etl-hero) { grid-template-columns: 1fr; padding: 0.75rem; }
+    .prose :global(.etl-stat-grid) { grid-template-columns: 1fr; }
+  }
+</style>

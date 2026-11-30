@@ -1,0 +1,192 @@
+---
+import { Icon } from 'astro-icon/components';
+import { publicContact } from '../data/profile';
+const currentYear = new Date().getFullYear();
+---
+
+<footer id="contact" class="contact">
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="dot-wave" aria-hidden="true"></div>
+
+  <div class="shell">
+    <div class="contact-main">
+      <div data-reveal>
+        <p class="avail">
+          <span class="status-dot" aria-hidden="true"></span>
+          {publicContact.availabilityAlt}
+        </p>
+        <h2 class="contact-title">Let’s turn fragmented data into decisions your team can execute.</h2>
+        <p class="contact-sub">{publicContact.location} · {publicContact.timezone}</p>
+      </div>
+
+      <div class="contact-actions" data-reveal style="--d:120ms">
+        <div class="email-row">
+          <a href={publicContact.emailHref} class="email-link">
+            <Icon name="lucide:mail" aria-hidden="true" />
+            <span>{publicContact.email}</span>
+          </a>
+          <button type="button" class="copy-btn" data-copy={publicContact.email} aria-label={`Copy ${publicContact.email}`}>
+            <Icon name="lucide:copy" class="i-copy" aria-hidden="true" />
+            <Icon name="lucide:check" class="i-check" aria-hidden="true" />
+            <span class="copy-label" aria-live="polite">Copy</span>
+          </button>
+        </div>
+        <p class="email-alt">
+          Also: <a href={publicContact.emailSecondaryHref} class="link-u">{publicContact.emailSecondary}</a>
+        </p>
+
+        <div class="contact-buttons">
+          <a href={publicContact.linkedin} target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
+            <Icon name="lucide:linkedin" aria-hidden="true" /> LinkedIn
+          </a>
+          <a href={publicContact.github} target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
+            <Icon name="lucide:github" aria-hidden="true" /> GitHub
+          </a>
+          <a href="/resume" class="btn btn-primary">
+            <Icon name="lucide:file-text" aria-hidden="true" /> Full CV / Resume
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bar">
+      <p>© {currentYear} {publicContact.fullName}</p>
+      <p class="mono footer-handles">{publicContact.handles.join(' / ')} · {publicContact.domain}</p>
+      <nav aria-label="Footer" class="footer-links">
+        <a href={publicContact.agencyWebsite} target="_blank" rel="noopener noreferrer">ProMarketa</a>
+        <a href={publicContact.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href={publicContact.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="/cv">CV/Resume</a>
+        <a href="#hero" class="to-top" aria-label="Back to top"><Icon name="lucide:arrow-up" aria-hidden="true" /></a>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .contact {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding-top: clamp(5rem, 10vw, 8rem);
+    background: radial-gradient(90% 70% at 50% 110%, #0f2c20 0%, var(--ink-950) 60%);
+    color: var(--tx-hi);
+    border-top: 1px solid var(--line-d);
+  }
+
+  .contact-main {
+    display: grid;
+    gap: 3rem;
+    align-items: end;
+  }
+  @media (min-width: 1000px) { .contact-main { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); } }
+
+  .avail {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    margin: 0 0 1.5rem;
+    color: var(--tx-mid);
+    font-size: 0.92rem;
+  }
+  .contact-title {
+    margin: 0;
+    max-width: 18ch;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(2.2rem, 5vw, 3.9rem);
+    line-height: 1.02;
+    letter-spacing: -0.045em;
+  }
+  .contact-sub { margin: 1.25rem 0 0; color: var(--tx-lo); }
+
+  .email-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
+  .email-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    color: var(--cream);
+    font-family: var(--font-display);
+    font-size: clamp(1.2rem, 2.4vw, 1.6rem);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    text-decoration: none;
+    background: linear-gradient(currentColor, currentColor) 0 100% / 0% 2px no-repeat;
+    transition: background-size 400ms var(--ease-out);
+  }
+  .email-link:hover { background-size: 100% 2px; }
+  .email-link :global(svg) { width: 1.3em; height: 1.3em; color: var(--mint); }
+  .copy-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.4rem 0.75rem;
+    border: 1px solid var(--line-d-strong);
+    border-radius: var(--sq); corner-shape: squircle;
+    background: transparent;
+    color: var(--tx-mid);
+    font-size: 0.88rem;
+    cursor: pointer;
+    transition: border-color 200ms ease, color 200ms ease;
+  }
+  .copy-btn:hover { border-color: var(--mint); color: var(--tx-hi); }
+  .copy-btn :global(svg) { width: 0.95rem; height: 0.95rem; }
+  .copy-btn :global(.i-check) { display: none; color: var(--mint); }
+  .copy-btn.is-copied :global(.i-copy) { display: none; }
+  .copy-btn.is-copied :global(.i-check) { display: inline; }
+  .email-alt { margin: 0.75rem 0 0; color: var(--tx-lo); font-size: 0.92rem; }
+  .email-alt a { color: var(--tx-mid); font-weight: 500; }
+
+  .contact-buttons { display: flex; flex-wrap: wrap; gap: 0.65rem; margin-top: 2rem; }
+  .contact-buttons :global(svg) { width: 1.05rem; height: 1.05rem; }
+  .contact-buttons .btn:hover :global(svg) { transform: none; }
+
+  .footer-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+    margin-top: clamp(4rem, 8vw, 6rem);
+    padding-block: 1.75rem;
+    border-top: 1px solid var(--line-d);
+    color: var(--tx-lo);
+    font-size: 0.94rem;
+  }
+  .footer-bar p { margin: 0; }
+  .footer-handles { font-size: 0.86rem; }
+  .footer-links { display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem; }
+  .footer-links a { color: var(--tx-mid); text-decoration: none; transition: color 200ms ease; }
+  .footer-links a:hover { color: var(--mint); }
+  .to-top {
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border: 1px solid var(--line-d-strong);
+    border-radius: var(--sq); corner-shape: squircle;
+  }
+  .to-top :global(svg) { width: 1rem; height: 1rem; }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const label = btn.querySelector('.copy-label');
+      try {
+        await navigator.clipboard.writeText(btn.dataset.copy ?? '');
+        btn.classList.add('is-copied');
+        if (label) label.textContent = 'Copied';
+        setTimeout(() => {
+          btn.classList.remove('is-copied');
+          if (label) label.textContent = 'Copy';
+        }, 2000);
+      } catch {
+        const email = btn.dataset.copy ?? '';
+        if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          window.location.href = `mailto:${email}`;
+        }
+      }
+    });
+  });
+</script>

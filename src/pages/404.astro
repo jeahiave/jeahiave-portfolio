@@ -1,0 +1,70 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout
+  title="404 — Page Not Found | jeahiave.dev"
+  description="The requested page could not be found on jeahiave.dev."
+  noindex={true}
+>
+  <main id="main" class="not-found">
+    <div class="bg-grid" aria-hidden="true"></div>
+    <div class="shell not-found-inner">
+      <p class="kicker mono">HTTP 404 · ROUTE NOT FOUND</p>
+      <h1 class="title">This page doesn’t exist or has moved.</h1>
+      <p class="lead">
+        Check the URL or head back to the portfolio to explore published data engineering, analytics, and web case studies.
+      </p>
+      <div class="actions">
+        <a href="/" class="btn btn-primary">Back to Home</a>
+        <a href="/#projects" class="btn btn-ghost">View Case Studies</a>
+      </div>
+    </div>
+  </main>
+</Layout>
+
+<style>
+  .not-found {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    place-items: center;
+    min-height: 100svh;
+    padding: calc(var(--header-h) + 3rem) 0 4rem;
+    background: radial-gradient(110% 85% at 75% 0%, #0f2a1f 0%, var(--ink-900) 60%);
+    color: var(--tx-hi);
+  }
+  .not-found-inner {
+    max-width: 44rem;
+    text-align: center;
+  }
+  .kicker {
+    margin: 0 0 1rem;
+    color: var(--mint);
+    font-size: 0.82rem;
+    letter-spacing: 0.12em;
+  }
+  .title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 5vw, 3.4rem);
+    font-weight: 700;
+    line-height: 1.06;
+    letter-spacing: -0.04em;
+    color: var(--tx-hi);
+  }
+  .lead {
+    max-width: 50ch;
+    margin: 1.25rem auto 0;
+    color: var(--tx-mid);
+    font-size: 1.05rem;
+    line-height: 1.65;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-top: 2rem;
+  }
+</style>

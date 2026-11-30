@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /cv
+Disallow: /cv/
+Disallow: /resume
+Disallow: /resume/
+
+Sitemap: https://jeahiave.promarketa.com/sitemap-index.xml
