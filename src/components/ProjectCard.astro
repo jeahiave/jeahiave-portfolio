@@ -1,0 +1,297 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { Icon } from 'astro-icon/components';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+  index: number;
+  category: string;
+  label?: string;
+  linkLabel?: string;
+  featured?: boolean;
+}
+
+const { project, index, category, label, linkLabel, featured = false } = Astro.props;
+const { title, tagline, description, stats = [], coverImage, thumbnail, tags = [], repoUrl, websiteUrl } = project.data;
+const summary = description || tagline;
+const href = `/projects/${project.id}/`;
+const image = coverImage || thumbnail || '/images/projects/proj-00/agribus-analytics-thumbnail.png';
+const externalUrl = repoUrl || websiteUrl;
+const number = String(index + 1).padStart(2, '0');
+const theme = ['p-forest', 'p-charcoal', 'p-teal', 'p-paper'][index % 4];
+---
+
+<article
+  class:list={['project', theme, { 'project--featured': featured }]}
+  data-spotlight
+  data-reveal
+  style={`--d:${(index % 3) * 90}ms`}
+>
+  <a href={href} class="project-media" tabindex="-1" aria-hidden="true">
+    <img src={image} alt="" loading={featured ? 'eager' : 'lazy'} decoding="async" />
+    <span class="project-num mono">{number}</span>
+  </a>
+
+  <div class="project-body">
+    <div class="project-kicker">
+      <span>{category}</span>
+      {label && <span class="project-label">{label}</span>}
+    </div>
+
+    <h3 class="project-title"><a href={href}>{title}</a></h3>
+    <p class="project-summary">{summary}</p>
+
+    {stats.length > 0 && (
+      <dl class="project-stats">
+        {stats.slice(0, featured ? 4 : 3).map((s) => (
+          <div>
+            <dt class="mono">{s.value}</dt>
+            <dd>{s.label}</dd>
+          </div>
+        ))}
+      </dl>
+    )}
+
+    <ul class="project-tags" aria-label="Stack">
+      {tags.slice(0, featured ? 8 : 5).map((t) => <li>{t}</li>)}
+    </ul>
+
+    <div class="project-actions">
+      <a href={href} class="link-u read">
+        Read case study
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+      </a>
+      {externalUrl && (
+        <a href={externalUrl} class="link-u ext" target="_blank" rel="noopener noreferrer">
+          {linkLabel ?? (repoUrl ? 'GitHub' : 'Live Site')}
+          <Icon name="lucide:arrow-up-right" aria-hidden="true" />
+          <span class="sr-only"> (opens in a new tab)</span>
+        </a>
+      )}
+    </div>
+  </div>
+</article>
+
+<style>
+  .project {
+    --c-bg: #0b1d17;
+    --c-bd: #173328;
+    --c-hi: #f2f7f4;
+    --c-mid: #b3c2ba;
+    --c-lo: #7f9188;
+    --c-kicker: var(--mint);
+    --c-read: var(--cream);
+    --c-tag-bg: rgba(255, 255, 255, 0.06);
+    --c-tag-tx: #c9d4ce;
+    --c-rule: rgba(255, 255, 255, 0.08);
+    --c-glow: rgba(2, 247, 186, 0.08);
+  }
+  .p-charcoal {
+    --c-bg: #17181a;
+    --c-bd: #2a2b2e;
+    --c-hi: #f4f5f4;
+    --c-mid: #b6bbb8;
+    --c-lo: #858b88;
+    --c-kicker: var(--mint);
+    --c-read: var(--cream);
+    --c-tag-bg: rgba(255, 255, 255, 0.06);
+    --c-tag-tx: #ccd0ce;
+    --c-rule: rgba(255, 255, 255, 0.08);
+  }
+  .p-teal {
+    --c-bg: #0b2c30;
+    --c-bd: #154349;
+    --c-hi: #effaf9;
+    --c-mid: #b0cbcb;
+    --c-lo: #7fa2a3;
+    --c-kicker: #7ef2d9;
+    --c-read: var(--cream);
+    --c-tag-bg: rgba(126, 242, 217, 0.09);
+    --c-tag-tx: #c7e6e2;
+    --c-rule: rgba(255, 255, 255, 0.1);
+    --c-glow: rgba(126, 242, 217, 0.1);
+  }
+  .p-paper {
+    --c-bg: #f5f4ee;
+    --c-bd: #e2e2d8;
+    --c-hi: #0b1a14;
+    --c-mid: #3f4f47;
+    --c-lo: #66756d;
+    --c-kicker: var(--forest);
+    --c-read: var(--forest);
+    --c-tag-bg: rgba(10, 107, 75, 0.08);
+    --c-tag-tx: #24453a;
+    --c-rule: rgba(11, 26, 20, 0.1);
+    --c-glow: rgba(10, 107, 75, 0.07);
+  }
+
+  .project {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid var(--c-bd);
+    border-radius: var(--radius-lg);
+    corner-shape: squircle;
+    background: var(--c-bg);
+    color: var(--c-hi);
+    box-shadow: 0 24px 50px -38px rgba(0, 0, 0, 0.9);
+    transition: transform 400ms var(--ease-out), box-shadow 400ms ease, border-color 300ms ease;
+  }
+  .project:hover {
+    transform: translateY(-4px);
+    border-color: color-mix(in srgb, var(--c-kicker) 45%, var(--c-bd));
+    box-shadow: 0 34px 60px -34px rgba(0, 0, 0, 0.95);
+  }
+  .project[data-spotlight]::before {
+    background: radial-gradient(380px circle at var(--mx) var(--my), var(--c-glow), transparent 45%);
+  }
+
+  /* The fade is a mask on the media box, not a gradient overlay. An overlay
+     ending in an opaque colour left a hairline of the image showing at
+     fractional heights, and it flickered while the scaled image was on its
+     own compositor layer during hover. With a mask the image simply reaches
+     zero opacity, so there is no edge to show. */
+  .project-media {
+    --fade: linear-gradient(180deg, #000 32%, rgba(0, 0, 0, 0.55) 62%, rgba(0, 0, 0, 0.12) 86%, transparent 100%);
+    position: relative;
+    display: block;
+    aspect-ratio: 2.2 / 1;
+    overflow: hidden;
+    background: #eef2ec;
+    -webkit-mask-image: var(--fade);
+    mask-image: var(--fade);
+  }
+  .project-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 900ms var(--ease-out);
+  }
+  .project:hover .project-media img { transform: scale(1.04); }
+  .project-num {
+    position: absolute;
+    z-index: 1;
+    top: 0.85rem;
+    left: 0.85rem;
+    padding: 0.2rem 0.55rem;
+    border-radius: var(--sq-sm);
+    corner-shape: squircle;
+    background: rgba(7, 18, 14, 0.62);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    color: #fff;
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+
+  .project-body {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 0.65rem;
+    margin-top: -0.5rem;
+    padding: 0 1.4rem 1.3rem;
+  }
+
+  .project-kicker {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--c-kicker);
+    font-size: 0.88rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+  }
+  .project-label {
+    padding: 0.12rem 0.5rem;
+    border: 1px solid currentColor;
+    border-radius: var(--sq-sm);
+    corner-shape: squircle;
+    font-size: 0.8rem;
+  }
+
+  .project-title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(1.18rem, 1.35vw, 1.3rem);
+    line-height: 1.22;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+  .project-title a {
+    color: var(--c-hi);
+    text-decoration: none;
+    background: linear-gradient(var(--c-kicker), var(--c-kicker)) 0 100% / 0 1.5px no-repeat;
+    transition: background-size 450ms var(--ease-out);
+  }
+  .project-title a:hover { background-size: 100% 1.5px; }
+
+  .project-summary {
+    margin: 0;
+    color: var(--c-mid);
+    font-size: 0.97rem;
+    line-height: 1.55;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .project-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(5.5rem, 1fr));
+    gap: 0.6rem;
+    margin: 0.15rem 0 0;
+    padding: 0.7rem 0;
+    border-block: 1px solid var(--c-rule);
+  }
+  .project-stats dt { color: var(--c-hi); font-size: 1.02rem; font-weight: 600; line-height: 1.2; }
+  .project-stats dd { margin: 0.2rem 0 0; color: var(--c-lo); font-size: 0.82rem; line-height: 1.3; }
+
+  .project-tags { display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0; padding: 0; list-style: none; }
+  .project-tags li {
+    padding: 0.2rem 0.6rem;
+    border-radius: var(--sq-sm);
+    corner-shape: squircle;
+    background: var(--c-tag-bg);
+    color: var(--c-tag-tx);
+    font-size: 0.82rem;
+  }
+
+  .project-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1.4rem;
+    margin-top: auto;
+    padding-top: 0.35rem;
+    font-family: var(--font-display);
+    font-size: 0.93rem;
+  }
+  .read { color: var(--c-read); font-weight: 600; }
+  .ext { color: var(--c-mid); font-weight: 500; }
+  .ext:hover { color: var(--c-hi); }
+  .ext :global(svg) { width: 1rem; height: 1rem; }
+
+  @media (min-width: 1080px) {
+    .project--featured {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+    .project--featured .project-media { aspect-ratio: auto; min-height: 100%; max-height: 22rem; background: #f1f4ef; }
+    .project--featured .project-media img { object-fit: contain; padding: 1rem 2.5rem 1rem 1rem; }
+    .project--featured .project-media {
+      --fade: linear-gradient(90deg, #000 40%, rgba(0, 0, 0, 0.6) 65%, rgba(0, 0, 0, 0.15) 88%, transparent 100%);
+    }
+    .project--featured .project-body { margin: 0 0 0 -2rem; padding: 1.75rem 2rem 1.75rem 0.5rem; justify-content: center; gap: 0.75rem; }
+    .project--featured .project-title { font-size: clamp(1.45rem, 1.8vw, 1.75rem); }
+    .project--featured .project-summary { -webkit-line-clamp: 3; }
+  }
+</style>

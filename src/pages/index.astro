@@ -1,0 +1,77 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Hero from '../components/Hero.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import AboutSection from '../components/AboutSection.astro';
+import SkillsSection from '../components/SkillsSection.astro';
+import ExperienceSection from '../components/ExperienceSection.astro';
+import CredentialsSection from '../components/CredentialsSection.astro';
+import ContactFooter from '../components/ContactFooter.astro';
+import { getCollection } from 'astro:content';
+import { caseStudyMeta } from '../data/profile';
+
+// Every published case study, in frontmatter `order`. Unfinished preview slots are
+// intentionally not rendered (PORTFOLIO-PROFILE §10: no broken links on the homepage).
+const projects = (await getCollection('projects', ({ data }) => data.status !== 'archived')).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+---
+
+<Layout>
+  <main id="main">
+    <Hero />
+
+    <section id="projects" class="section section--dark">
+      <div class="bg-grid" aria-hidden="true"></div>
+      <div class="shell">
+        <header class="section-head" data-reveal>
+          <div>
+            <h2 class="section-title">Selected work</h2>
+          </div>
+          <p class="count mono">{String(projects.length).padStart(2, '0')} case studies</p>
+        </header>
+
+        {projects.length > 0 ? (
+          <div class="projects-grid">
+            {projects.map((project, i) => {
+              const meta = caseStudyMeta[project.id];
+              return (
+                <ProjectCard
+                  project={project}
+                  index={i}
+                  featured={i === 0}
+                  category={meta?.category ?? project.data.tags[0]}
+                  label={meta?.label}
+                  linkLabel={meta?.linkLabel}
+                />
+              );
+            })}
+          </div>
+        ) : (
+          <p class="section-intro">Case studies are being prepared and will be published here shortly.</p>
+        )}
+      </div>
+    </section>
+
+    <AboutSection />
+    <SkillsSection />
+    <ExperienceSection />
+    <CredentialsSection />
+    <ContactFooter />
+  </main>
+</Layout>
+
+<style>
+  .projects-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.75rem;
+  }
+  @media (min-width: 700px) {
+    .projects-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (min-width: 1080px) {
+    .projects-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  .count { margin: 0; color: var(--tx-lo); font-size: 0.85rem; }
+</style>

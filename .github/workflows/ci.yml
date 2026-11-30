@@ -1,0 +1,60 @@
+name: CI & Security Gates
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  ASTRO_TELEMETRY_DISABLED: 1
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22 LTS
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: '.nvmrc'
+          cache: npm
+
+      - name: Install dependencies (clean lockfile)
+        run: npm ci
+
+      - name: Dependency vulnerability audit
+        run: npm audit --audit-level=moderate
+
+      - name: Type & Astro static check
+        run: npm run check
+
+      - name: Production build
+        run: npm run build
+
+      - name: Verify critical outputs, Hostinger/GitHub files, CSP & privacy
+        run: |
+          test -f dist/index.html
+          test -f dist/404.html
+          test -f dist/sitemap-index.xml
+          test -f dist/robots.txt
+          test -f dist/.htaccess
+          test -f dist/CNAME
+          test -f dist/.nojekyll
+          test -f dist/og-default.png
+          grep -qx 'jeahiave.promarketa.com' dist/CNAME
+          grep -q 'https://jeahiave.promarketa.com/' dist/sitemap-0.xml
+          ! grep -q 'jeahiave.dev.promarketa.com' dist/index.html
+          grep -qi 'http-equiv="content-security-policy"' dist/index.html
+          grep -q 'sha256-' dist/index.html
+          grep -qi 'name="robots" content="noindex, nofollow"' dist/cv/index.html
+          ! grep -q '/cv' dist/sitemap-0.xml
+          ! grep -qi 'name="generator"' dist/index.html
+          test -z "$(find dist -iname '*.pdf' -o -iname '.env*' -o -iname '*.pem' -o -iname '*.key' -o -name '*:Zone.Identifier')"
+
+      - name: Check build size budget
+        run: du -sh dist/

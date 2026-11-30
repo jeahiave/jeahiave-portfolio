@@ -1,0 +1,115 @@
+name: Deploy Portfolio (GitHub Pages Default / Optional Hostinger FTPS)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: production-deploy
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  ASTRO_TELEMETRY_DISABLED: 1
+
+jobs:
+  build:
+    name: Build & Verify Static Bundle
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22 LTS
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: '.nvmrc'
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Security & quality checks
+        run: |
+          npm audit --audit-level=moderate
+          npm run check
+
+      - name: Build production site
+        run: npm run build
+
+      - name: Ensure CNAME and .nojekyll in build output
+        run: |
+          printf 'jeahiave.promarketa.com\n' > ./dist/CNAME
+          touch ./dist/.nojekyll
+
+      - name: Verify CNAME and critical outputs
+        run: |
+          test -f dist/index.html
+          test -f dist/404.html
+          test -f dist/CNAME
+          test -f dist/.nojekyll
+          grep -qx 'jeahiave.promarketa.com' dist/CNAME
+
+      - name: Upload GitHub Pages artifact
+        if: (vars.DEPLOY_TARGET || 'github-pages') == 'github-pages'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist/
+
+      - name: Upload Hostinger artifact (preserving .htaccess)
+        if: vars.DEPLOY_TARGET == 'hostinger'
+        uses: actions/upload-artifact@v4
+        with:
+          name: hostinger-dist
+          path: dist/
+          include-hidden-files: true
+          retention-days: 7
+
+  deploy-github-pages:
+    name: Deploy to GitHub Pages (jeahiave.promarketa.com)
+    if: (vars.DEPLOY_TARGET || 'github-pages') == 'github-pages'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+
+  deploy-hostinger:
+    name: Deploy to Hostinger via FTPS
+    if: vars.DEPLOY_TARGET == 'hostinger'
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: production
+      url: https://jeahiave.promarketa.com
+    steps:
+      - name: Download verified dist artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: hostinger-dist
+          path: dist/
+
+      - name: Sync dist/ to Hostinger over encrypted FTPS
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.HOSTINGER_FTP_SERVER }}
+          username: ${{ secrets.HOSTINGER_FTP_USERNAME }}
+          password: ${{ secrets.HOSTINGER_FTP_PASSWORD }}
+          protocol: ftps
+          local-dir: ./dist/
+          server-dir: ${{ vars.HOSTINGER_SERVER_DIR || './' }}
+          exclude: |
+            **/.git*
+            **/.git*/**
+            .well-known/**

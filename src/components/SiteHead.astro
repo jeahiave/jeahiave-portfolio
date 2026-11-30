@@ -1,0 +1,55 @@
+---
+import { publicContact } from '../data/profile';
+
+interface Props {
+  title: string;
+  description?: string;
+  image?: string;
+  noindex?: boolean;
+}
+
+const DEFAULT_META_DESCRIPTION =
+  'Joshua Elikplim Ahiave — Data Engineer & Business Analyst building reproducible Python ETL pipelines, SQL workflows, and explainable ML systems.';
+
+const {
+  title,
+  description = DEFAULT_META_DESCRIPTION,
+  image = '/og-default.png',
+  noindex = false,
+} = Astro.props;
+
+const metaDescription =
+  description.length > 160 ? `${description.slice(0, 157).trimEnd()}...` : description;
+
+const canonicalURL = Astro.site ? new URL(Astro.url.pathname, Astro.site).toString() : undefined;
+const socialImageURL = Astro.site ? new URL(image, Astro.site).toString() : image;
+---
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="color-scheme" content="dark light" />
+<meta name="theme-color" content="#07120e" />
+{noindex && <meta name="robots" content="noindex, nofollow" />}
+{!noindex && canonicalURL && <link rel="canonical" href={canonicalURL} />}
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="icon" type="image/png" href="/favicon.png" sizes="64x64" />
+<link rel="shortcut icon" href="/favicon.ico" />
+<link rel="preload" href="/fonts/SpaceGrotesk-Bold.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/fonts/FuturaCyrillicBook.woff2" as="font" type="font/woff2" crossorigin />
+<meta name="description" content={metaDescription} />
+<meta name="author" content={publicContact.fullName} />
+<meta property="og:site_name" content="jeahiave.dev" />
+<meta property="og:type" content="website" />
+{!noindex && canonicalURL && <meta property="og:url" content={canonicalURL} />}
+<meta property="og:title" content={title} />
+<meta property="og:description" content={metaDescription} />
+<meta property="og:image" content={socialImageURL} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={title} />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={metaDescription} />
+<meta name="twitter:image" content={socialImageURL} />
+<title>{title}</title>
+<script is:inline>document.documentElement.classList.add('js');</script>
