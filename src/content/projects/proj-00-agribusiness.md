@@ -1,8 +1,8 @@
 ---
 title: "Digital Engagement Analytics for Agribusiness Growth"
-tagline: "Can smartphones turn farmers into direct sellers, and can we prove this at scale? Some farmers already sell harvests to households, restaurants, and small retailers before crops leave the field, but a real proof of profitabilty is missing. Without it, farmers can't risk their thin profit  margins, government can't back digital-skills programs, and investors hold back, so middlemen keep winning. I analyzed 694 clean observations from 96 customers across four platforms, Which signals drive purchases, trust, and revenue? What should each stakeholder do, and in what order?"
+tagline: "Social media marketing for Ghana's perishable-crop farmers, tested on real customer data. In 694 observations from 96 customers, Instagram was associated with the most sales, Facebook with the most trust, and X (Twitter) with the most awareness. Engagement predicted customer value (R² = 0.836), and I found no significant rural–urban difference in engagement (p = 0.971)."
 description: >-
-  Can digital technology turn farmers into direct sellers and curb the pricing power of middlemen? A few farmers already sell directly to households, restaurants, and small retailers via social media before crops leave the field — but profitability data is missing, and so are measurable strategies. Which signals drive purchases, trust, and revenue? What should each stakeholder do, and in what order?
+ Can social media help Ghanaian vegetable farmers sell direct and skip the middleman? Some already do, but nobody had measured whether it pays. I analyzed 96 customers across four platforms to find what drives purchases, trust and revenue, and what farmers, NGOs, government and investors should do first.
 tags: [Python, XGBoost, SHAP, scikit-learn]
 stats:
   - { value: "694", label: "observations" }
@@ -18,17 +18,29 @@ status: live
 
 # 1. The Business Problem
 
-A tomato farmer in Ghana harvests on Monday. By Thursday, if the tomatoes haven't sold, they're rotting in the crate. That three-day window decides everything, and the middleman at the farm gate knows it. He names a price, and the farmer takes it — because he can't store the crop, can't get it to Accra himself, and doesn't know anyone who'd buy it directly. Those same tomatoes then sell in the city for several times what the farmer was paid. He never sees that margin, and he starts next season with the same thin return and nothing to reinvest.
+Why do Ghanaian vegetable farmers lose out to middlemen, and can social media change
+that? Perishable-crop farmers in Ghana sell cheap because their crops can't wait, and middlemen know it. Social media offers a way to sell direct, but no one had measured whether it pays.
 
-What bothers me is that a way out already exists. A farmer with a phone can photograph the harvest, post it, take pre-orders, and sell straight to households, restaurants, and small retailers before the crop even leaves the field. We've seen it work in isolated cases. What we haven't seen, to my knowledge, is proof that it works at scale — and that missing proof has real consequences. Farmers can't afford to gamble on digital marketing when their margins are this thin. Governments and NGOs can't justify funding digital-skills programs without evidence. Investors can't size the opportunity. So the middleman keeps winning, simply because nobody has put numbers on the alternative.
+A tomato farmer in Ghana harvests on Monday. By Thursday, unsold tomatoes are rotting in the crate. That three-day window decides everything, and the middleman at the farm gate knows it. He names a price and the farmer takes it, because he can't store the crop,
+can't get it to Accra himself, and doesn't know a buyer. The same tomatoes then sell in the city for far more than the farmer was paid. He never sees that margin. He starts the next season with the same thin return and nothing to reinvest.
 
-That's the gap I set out to close. I analyzed **694 clean observations from 96 customers across four social platforms**, after cutting out a large share of duplicated records that would have quietly distorted every result. I wanted to answer three things:
+What bothers me is that a way out already exists. A farmer with a phone can photograph the harvest, post it, take pre-orders, and sell straight to households, restaurants and small retailers before the crop leaves the field. It has worked in isolated cases. What I couldn't find was evidence that it works at scale, and that gap has consequences:
 
-1. How engaged are agribusiness customers on social media today — and what holds them back?
-2. Which engagement signals actually move purchases, trust, and revenue?
-3. What should farmers, government, and investors do about it, and in what order?
+  • Farmers can't gamble scarce money on digital marketing when margins are this thin.
 
-The result isn't a report that sits on a shelf. It's a **decision framework** with the numbers behind it: who should do what, on which platform, and in what sequence. That's the kind of work I want to do for your team — taking messy, real-world data and turning it into decisions people can act on.
+  • Government and NGOs can't justify funding digital-skills programs without proof.
+  
+  • Investors can't size the opportunity.
+
+So the middleman keeps winning, because nobody has put numbers on the alternative.
+
+That's the gap this project goes after. I analyzed 694 observations from 96 customers across four social media platforms, cleaned from 2,548 raw records. I set out to answer three questions:
+
+1. How engaged are agribusiness customers on social media today, and what holds farmers back?
+2. Which engagement signals go with purchases, trust and revenue?
+3. What should farmers, government and investors do about it, and in what order?
+
+The result is a decision framework with the data behind it: who should act, on which platform, and in what sequence. It's the kind of work I like doing: taking messy, real-world data and turning it into decisions people can act on.
 
 # 2. The Technical Approach
 
