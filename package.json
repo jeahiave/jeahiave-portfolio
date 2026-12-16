@@ -30,7 +30,7 @@
 
   "dependencies": {
 
-    "@astrojs/sitemap": "^3.7.6",
+    "@astrojs/sitemap": "^3.7.8",
 
     "@iconify-json/lucide": "^1.2.142",
 
