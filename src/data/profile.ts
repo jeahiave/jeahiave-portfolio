@@ -1,5 +1,3 @@
-// Single source for site copy. Mirrors PORTFOLIO-PROFILE.md — edit that file first, then sync here.
-
 export interface SkillCategory {
   title: string;
   icon: string;
@@ -50,15 +48,15 @@ export interface HonourItem {
 export const publicContact = {
   fullName: 'Joshua Elikplim Ahiave',
   firstName: 'Joshua',
-  brand: 'jeahiave.dev',
+  brand: 'Joshua Ahiave',
   domain: 'jeahiave.promarketa.com',
-  handles: ['@jeahiave', '@jeahiave.dev'],
-  headline: 'Data Engineer, Business Analyst & Digital Management and Executive Operations Strategist',
+  handles: ['@jeahiave'],
+  headline: 'Data Engineer, Business Analyst & Digital Operations Strategist',
   location: 'Ghana · Available for Remote & International Roles',
   timezone: 'GMT / UTC+0',
   availabilityAlt: 'Remote Consulting',
-  email: 'Jeahiave.dev@gmail.com',
-  emailHref: 'mailto:Jeahiave.dev@gmail.com',
+  email: 'jeahiave.dev@gmail.com',
+  emailHref: 'mailto:jeahiave.dev@gmail.com',
   emailSecondary: 'jeahiave@gmail.com',
   emailSecondaryHref: 'mailto:jeahiave@gmail.com',
   linkedin: 'https://www.linkedin.com/in/jeahiave',
@@ -87,21 +85,21 @@ export const heroContent = {
     { text: '.' },
   ],
   intro:
-    'Data Engineer, Business Analyst, and Digital Operations Strategist. Combining an MSc in Business Analytics with a decade of technical and business communication, I design Python analytics pipelines, relational ETL workflows, and explainable ML models—and translate them into clear strategies and digital systems that business development teams can actually execute.',
+    'Data Engineer, Business Analyst, and Digital Operations Strategist. Combining an MSc in Business Analytics with a decade of technical and business communication, I design Python analytics pipelines, relational ETL workflows, and explainable ML models — translating them into clear strategies and digital systems that teams can execute.',
   ctas: [
     { label: 'See My Work', href: '/#projects', variant: 'primary' },
-    { label: 'Full CV / Resume', href: '/resume', variant: 'light' },
+    { label: 'Full CV / Resume', href: '/cv', variant: 'light' },
     { label: 'Get in Touch', href: '/#contact', variant: 'ghost' },
   ],
 } as const;
 
 export const aboutContent = {
   lead: {
-    before: 'My career sits at the intersection of three critical modern business areas: ',
-    emphasis: 'rigorous analytical engineering, digital marketing, combined with clear, human-centered communication.',
+    before: 'My work brings together ',
+    emphasis: 'analytical engineering, digital marketing, and clear stakeholder communication.',
   },
   paragraphs: [
-    'I began with a BA (Hons) in English (Second Class Upper Division) from the Kwame Nkrumah University of Science and Technology (KNUST), specializing in advanced composition, textual analysis, syntax and semantic analysis, critical theory analysis, literature and literary studies, mass communication, and public relations. Over the last decade, that foundation grew into practical work spanning business and technical writing, SME strategy, digital publishing, classroom teaching, and youth digital literacy leadership.',
+    'I began with a BA (Hons) in English (Second Class Upper Division) from the Kwame Nkrumah University of Science and Technology (KNUST), focusing on advanced composition, stylistics, syntax and semantics, critical theory, mass communication, and public relations. Over the last decade, that foundation grew into practical work spanning business and technical writing, SME strategy, digital publishing, classroom teaching, and youth digital literacy leadership.',
     "Modern business growth depends on turning relevant data into insight, so I made a deliberate move into data analytics, data engineering, and marketing. I built the foundation with Python for Data Science and Statistics at Great Learning, the Complete Data Analyst Bootcamp at 365 Careers, and Google's Foundations of Digital Marketing and E-commerce on Coursera. I then earned an MSc in Business Analytics from the University of Ghana in May 2025, specializing in marketing analytics. Today, through independent consulting and my digital venture, ProMarketa, I turn raw, fragmented operational data into clear, actionable business decisions.",
   ],
   careerObjective:
@@ -237,7 +235,7 @@ export const experienceItems: ExperienceItem[] = [
     location: 'Remote',
     highlights: [
       'Founded and built ProMarketa, a digital growth and analytics platform uniting marketing intelligence systems, digital agency services, and ecommerce solutions for SMEs.',
-      'Designed and shipped the responsive brand web experience across multiple iterations—from custom WordPress theming to a component-based Next.js 15 / React 19 / Tailwind CSS 4 site.',
+      'Designed and shipped the responsive brand web experience across multiple iterations — from custom WordPress theming to a component-based Next.js 15 / React 19 / Tailwind CSS 4 site.',
       'Built reproducible marketing data engineering workflows (including a configurable 1M-row synthetic customer analytics pipeline with Polars, LightGBM, XGBoost, SHAP, and GitHub Actions).',
       'Managed ongoing editorial strategy, technical publishing, performance monitoring, and digital content operations across business, technology, and professional development topics.',
     ],
@@ -377,7 +375,7 @@ export const featuredCertifications: CertificationItem[] = [
     date: 'Dec 2024',
     title: 'Foundations of Digital Marketing and E-commerce',
     issuer: 'Google via Coursera',
-    details: 'E6IRDZU2UAIG · Full Professional Certificate in progress',
+    details: 'Certificate ID: E6IRDZU2UAIG',
     verifyUrl: 'https://coursera.org/verify/E6IRDZU2UAIG',
   },
   {
@@ -400,13 +398,6 @@ export const featuredCertifications: CertificationItem[] = [
     issuer: 'Great Learning Academy',
     details: 'Verified certificate',
     verifyUrl: 'https://verify.mygreatlearning.com/GPKCXHRU',
-  },
-  {
-    date: 'Jan 2024',
-    title: 'What is IoT?',
-    issuer: 'Great Learning Academy',
-    details: 'Verified certificate',
-    verifyUrl: 'https://verify.mygreatlearning.com/QVPFXSTP',
   },
 ];
 
@@ -438,7 +429,6 @@ export const honoursAndWorkshops: HonourItem[] = [
   },
 ];
 
-// Section 10 of the profile: case-study catalogue. Keyed by content-collection id.
 export const caseStudyMeta: Record<string, { category: string; label?: string; linkLabel: string }> = {
   'proj-00-agribusiness': { category: 'Data Science & Analytics', linkLabel: 'GitHub' },
   'proj-01-promarketa': { category: 'Automated Data Engineering', linkLabel: 'GitHub' },

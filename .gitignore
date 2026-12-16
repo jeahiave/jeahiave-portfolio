@@ -36,15 +36,3 @@ Thumbs.db
 *:Zone.Identifier
 .idea/
 .vscode/launch.json
-
-# private resumes, certificates & personal documents (never commit)
-jeahiave/
-
-# local design scratch & reference previews (exclude from production repo)
-References and inspiration/
-Card-design-sample.png
-00-handoff.md
-STYLE-SHEET.txt
-website-overview/
-website-overview.md
-website-overview.zip

@@ -2,7 +2,7 @@
 import { experienceItems, type Highlight } from '../data/profile';
 
 const isRich = (h: Highlight): h is Exclude<Highlight, string> => typeof h !== 'string';
-const themes = ['t-charcoal', 't-white', 't-glass', 't-mint'];
+const themes = ['t-forest', 't-slate', 't-forest', 't-slate'];
 ---
 
 <section id="experience" class="section section--dark experience">
@@ -80,61 +80,22 @@ const themes = ['t-charcoal', 't-white', 't-glass', 't-mint'];
   .experience { border-top: 1px solid var(--line-d); }
 
   .entry {
-    --c-bg: #151617;
-    --c-bd: #2a2c2e;
+    --c-bg: #0c1d16;
+    --c-bd: rgba(255, 255, 255, 0.1);
     --c-hi: #f3f5f2;
-    --c-mid: #b8c0bb;
-    --c-lo: #848d88;
+    --c-mid: #b8c4bd;
+    --c-lo: #8ea096;
     --c-org: var(--cream);
     --c-accent: var(--mint);
     --c-chip-bg: rgba(2, 247, 186, 0.08);
     --c-chip-bd: rgba(2, 247, 186, 0.3);
     --c-tile: rgba(255, 255, 255, 0.03);
-    --c-tile-bd: #2a2c2e;
+    --c-tile-bd: rgba(255, 255, 255, 0.1);
     --c-glow: rgba(2, 247, 186, 0.08);
   }
-  .t-white {
-    --c-bg: #ffffff;
-    --c-bd: #e3e7e2;
-    --c-hi: #0b1a14;
-    --c-mid: #3f4f47;
-    --c-lo: #6b7a72;
-    --c-org: var(--forest);
-    --c-accent: var(--forest);
-    --c-chip-bg: rgba(10, 107, 75, 0.08);
-    --c-chip-bd: rgba(10, 107, 75, 0.25);
-    --c-tile: #f6f8f4;
-    --c-tile-bd: #e3e7e2;
-    --c-glow: rgba(10, 107, 75, 0.06);
-  }
-  /* Clear glass: the section shows through, the white edge defines the card */
-  .t-glass {
-    --c-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.02) 55%, rgba(255, 255, 255, 0.05) 100%);
-    --c-bd: rgba(255, 255, 255, 0.72);
-    --c-hi: #ffffff;
-    --c-mid: rgba(236, 255, 246, 0.85);
-    --c-lo: rgba(236, 255, 246, 0.62);
-    --c-org: var(--cream);
-    --c-accent: var(--cream);
-    --c-chip-bg: rgba(245, 255, 161, 0.12);
-    --c-chip-bd: rgba(245, 255, 161, 0.4);
-    --c-tile: rgba(255, 255, 255, 0.07);
-    --c-tile-bd: rgba(255, 255, 255, 0.14);
-    --c-glow: rgba(245, 255, 161, 0.1);
-  }
-  .t-mint {
-    --c-bg: #e3f4ea;
-    --c-bd: #c6e6d4;
-    --c-hi: #0b1a14;
-    --c-mid: #34463d;
-    --c-lo: #5b6e64;
-    --c-org: #075238;
-    --c-accent: #0a6b4b;
-    --c-chip-bg: rgba(10, 107, 75, 0.1);
-    --c-chip-bd: rgba(10, 107, 75, 0.3);
-    --c-tile: rgba(255, 255, 255, 0.6);
-    --c-tile-bd: #c6e6d4;
-    --c-glow: rgba(255, 255, 255, 0.5);
+  .t-slate {
+    --c-bg: #11231b;
+    --c-bd: rgba(255, 255, 255, 0.12);
   }
 
   .timeline {
@@ -186,19 +147,12 @@ const themes = ['t-charcoal', 't-white', 't-glass', 't-mint'];
     padding: clamp(1.5rem, 3vw, 2.25rem);
     border: 1px solid var(--c-bd);
     border-radius: var(--radius-lg);
-    corner-shape: squircle;
     background: var(--c-bg);
     color: var(--c-hi);
     box-shadow: 0 24px 50px -36px rgba(0, 0, 0, 0.8);
-    transition: transform 400ms var(--ease-out), box-shadow 400ms ease;
-  }
-  .t-glass .entry-card {
-    -webkit-backdrop-filter: blur(10px) saturate(130%);
-    backdrop-filter: blur(10px) saturate(130%);
-    box-shadow: 0 24px 50px -36px rgba(0, 0, 0, 0.8);
+    transition: transform 360ms var(--ease-out), box-shadow 360ms ease;
   }
   .entry-card:hover { transform: translateY(-2px); box-shadow: 0 30px 60px -34px rgba(0, 0, 0, 0.85); }
-  .t-glass .entry-card:hover { box-shadow: 0 30px 60px -34px rgba(0, 0, 0, 0.85); }
   .entry-card[data-spotlight]::before {
     background: radial-gradient(420px circle at var(--mx) var(--my), var(--c-glow), transparent 45%);
   }
@@ -225,7 +179,6 @@ const themes = ['t-charcoal', 't-white', 't-glass', 't-mint'];
     padding: 0.32rem 0.75rem;
     border: 1px solid var(--c-chip-bd);
     border-radius: var(--sq-sm);
-    corner-shape: squircle;
     background: var(--c-chip-bg);
     color: var(--c-accent);
     font-size: 0.85rem;
@@ -264,7 +217,6 @@ const themes = ['t-charcoal', 't-white', 't-glass', 't-mint'];
     padding: 0.95rem 1.1rem;
     border: 1px solid var(--c-tile-bd);
     border-radius: var(--radius);
-    corner-shape: squircle;
     background: var(--c-tile);
     color: var(--c-mid);
     font-size: 0.95rem;

@@ -1,65 +1,59 @@
 ---
 title: "Digital Engagement Analytics for Agribusiness Growth"
-tagline: "Social media marketing for Ghana's perishable-crop farmers, tested on real customer data. In 694 observations from 96 customers, Instagram was associated with the most sales, Facebook with the most trust, and X (Twitter) with the most awareness. Engagement predicted customer value (R² = 0.836), and I found no significant rural–urban difference in engagement (p = 0.971)."
+tagline: "Social media marketing analysis for Ghana's perishable-crop farmers on a structured synthetic benchmark (694 observations across 96 customer profiles). Instagram led in purchases and spend, Facebook in trust, and X (Twitter) in awareness. Brand relationship and sentiment predicted customer value (LightGBM R² = 0.829), with no significant rural–urban engagement gap (p = 0.971)."
 description: >-
- Can social media help Ghanaian vegetable farmers sell direct and skip the middleman? Some already do, but nobody had measured whether it pays. I analyzed 96 customers across four platforms to find what drives purchases, trust and revenue, and what farmers, NGOs, government and investors should do first.
-tags: [Python, XGBoost, SHAP, scikit-learn]
+  Can social media help Ghanaian vegetable farmers sell direct and skip the middleman? Using a 694-record synthetic agribusiness benchmark across four platforms, this study evaluates what drives purchases, trust, and revenue, and prioritizes actions for farmers, NGOs, and investors.
+tags: [Python, XGBoost, LightGBM, SHAP, scikit-learn]
 stats:
   - { value: "694", label: "observations" }
-  - { value: "96", label: "customers" }
-  - { value: "15.1%", label: "high-potential segment" }
+  - { value: "96", label: "customer profiles" }
+  - { value: "15.1%", label: "high-potential records" }
   - { value: "GHS 1.29M", label: "projected monthly revenue" }
-coverImage: "/images/projects/proj-00/agribus-analytics-thumbnail-wide.png"
+coverImage: "/images/projects/proj-00/agribus-analytics-thumbnail-wide.webp"
 repoUrl: "https://github.com/jeahiave/DSA-Portfolio"
 order: 1
 year: 2026
 status: live
 ---
 
-# 1. The Business Problem
+## 1. The Business Problem
 
-Why do Ghanaian vegetable farmers lose out to middlemen, and can social media change
-that? Perishable-crop farmers in Ghana sell cheap because their crops can't wait, and middlemen know it. Social media offers a way to sell direct, but no one had measured whether it pays.
+Why do Ghanaian vegetable farmers lose out to middlemen, and can social media change that? Perishable-crop farmers in Ghana often sell at low farm-gate prices because their produce spoils quickly, and buyers know it. Social media offers a route to sell direct, yet quantitative evidence on which channels convert attention into margin has been sparse.
 
-A tomato farmer in Ghana harvests on Monday. By Thursday, unsold tomatoes are rotting in the crate. That three-day window decides everything, and the middleman at the farm gate knows it. He names a price and the farmer takes it, because he can't store the crop,
-can't get it to Accra himself, and doesn't know a buyer. The same tomatoes then sell in the city for far more than the farmer was paid. He never sees that margin. He starts the next season with the same thin return and nothing to reinvest.
+A tomato farmer who harvests on Monday faces spoilage by Thursday. Without cold storage, transport to Accra, or direct buyer relationships, the farmer accepts the price offered at the gate. The same produce sells in urban markets at a much higher margin, leaving the grower with thin returns and little capital to reinvest.
 
-What bothers me is that a way out already exists. A farmer with a phone can photograph the harvest, post it, take pre-orders, and sell straight to households, restaurants and small retailers before the crop leaves the field. It has worked in isolated cases. What I couldn't find was evidence that it works at scale, and that gap has consequences:
+A farmer with a smartphone can photograph a harvest, post availability, take pre-orders, and sell straight to households, restaurants, and small retailers before crops leave the field. Isolated cases show it works, but scaling adoption requires data:
 
-  • Farmers can't gamble scarce money on digital marketing when margins are this thin.
+- Farmers cannot risk scarce marketing budgets without knowing which channels convert.
+- Government and NGOs need measurable evidence before funding digital-skills programs.
+- Investors need structured estimates of segment value and retention risk.
 
-  • Government and NGOs can't justify funding digital-skills programs without proof.
-  
-  • Investors can't size the opportunity.
+To evaluate these questions systematically, I analyzed **694 validated observations representing 96 unique customer profiles** across four social media platforms, cleaned from 2,548 raw records in a synthetic agribusiness benchmark modeled on Ghana's perishable-crop sector. The analysis answers three questions:
 
-So the middleman keeps winning, because nobody has put numbers on the alternative.
+1. How engaged are agribusiness customers on social media, and where do drop-offs occur?
+2. Which engagement signals correlate with purchases, trust, and customer value?
+3. What actions should farmers, NGOs, and investors prioritize, and in what sequence?
 
-That's the gap this project goes after. I analyzed 694 observations from 96 customers across four social media platforms, cleaned from 2,548 raw records. I set out to answer three questions:
+The result is a reproducible decision framework linking data cleaning, statistical testing, and predictive modeling to channel strategy.
 
-1. How engaged are agribusiness customers on social media today, and what holds farmers back?
-2. Which engagement signals go with purchases, trust and revenue?
-3. What should farmers, government and investors do about it, and in what order?
+## 2. The Technical Approach
 
-The result is a decision framework with the data behind it: who should act, on which platform, and in what sequence. It's the kind of work I like doing: taking messy, real-world data and turning it into decisions people can act on.
+### 2.1 Imputation Strategy
 
-# 2. The Technical Approach
-
-## 2.1 Imputation Strategy
-
-The cleaned dataset still carried **750 missing cells**. A single strategy would have been wrong for most of them. I used a laddered approach:
+After deduplication and structural cleaning, the dataset carried **750 missing cells**. Rather than applying a single fill rule across mixed distributions, I used a type-specific imputation ladder:
 
 | Column type | Columns | Strategy | Why |
 |---|---|---|---|
-| Identifier | `cust_id` | Drop row | Non-analytical; a missing ID can't be recovered |
-| Categorical | `gender`, `location`, `platform` | Mode | Preserves valid values only |
-| Demographics | `age` | Median | Robust to age skew at the ends |
-| Highly skewed counts | `followers` | Median | Mean would be dragged by outliers |
-| Continuous engagement | `eng_rate`, `ad_click_rate`, `brand_time_week` | **MICE** (IterativeImputer + LinearRegression) | Predicts each missing value from correlated features |
-| Binary behavior | `ugc_shares`, `promo_sens`, `brand_switch` | Mode | Preserves {0, 1} domain |
-| Ordinal attitude (1–10) | `trust`, `satisfaction`, `loyalty`, `nps`, `influencer` | Median | Preserves rank without non-integer scores |
-| Business outcomes | `avg_spend_ghs`, `monthly_purchases` | **RandomForestRegressor** | Uses all other features; predicts realistic values, not just averages |
+| Identifier | `cust_id` | Drop row | Non-analytical; a missing ID cannot be recovered safely |
+| Categorical | `gender`, `location`, `platform` | Mode | Preserves valid category labels |
+| Demographics | `age` | Median | Resistant to skew at distribution tails |
+| Highly skewed counts | `followers` | Median | Prevents extreme follower counts from distorting averages |
+| Continuous engagement | `eng_rate`, `ad_click_rate`, `brand_time_week` | **MICE** (IterativeImputer + LinearRegression) | Estimates missing values from correlated engagement features |
+| Binary behavior | `ugc_shares`, `promo_sens`, `brand_switch` | Mode | Preserves the `{0, 1}` domain |
+| Ordinal attitude (1–10) | `trust`, `satisfaction`, `loyalty`, `nps`, `influencer` | Median | Preserves discrete integer ranks |
+| Business outcomes | `avg_spend_ghs`, `monthly_purchases` | **RandomForestRegressor** | Captures nonlinear feature relationships beyond simple averages |
 
-The two model-based imputations (MICE and Random Forest) were validated by comparing KDE plots of the original non-missing distribution against the imputed distribution. If the curves diverged, the imputation was introducing bias — if they tracked closely, the imputation was sound.
+Both model-based strategies (MICE and Random Forest) were validated by comparing kernel density estimates of the observed non-missing distributions against the imputed distributions to ensure imputation did not introduce artificial peaks or bias.
 
 ![Validation: raw vs. Random Forest-imputed outcome distributions](/images/projects/proj-00/preprocessing/rf-imputation-validation.png)
 
@@ -69,50 +63,50 @@ The two model-based imputations (MICE and Random Forest) were validated by compa
 
 ![Validation: attitude and behavior score imputation](/images/projects/proj-00/preprocessing/attitude-imputation-validation.png)
 
-Post-imputation, I ran a full skewness audit across all numeric features. Every variable landed in the "normalized" band (|skew| < 0.5).
+Post-imputation, a skewness audit across all numeric variables confirmed that every feature sat within the normalized band (`|skew| < 0.5`).
 
 ![Outlier detection and distribution skewness assessment](/images/projects/proj-00/preprocessing/outlier-skewness.png)
 
-## 2.2 Feature Engineering
+### 2.2 Feature Engineering
 
-Raw engagement numbers are not directly comparable — one customer has 40,000 followers and low engagement, another has 400 and high engagement. To build a coherent picture, I scaled the relevant metrics to a 0–1 range and composed them into interpretive scores.
+Raw engagement counts are difficult to compare directly: one account may hold 40,000 followers with low interaction while another has 400 followers and strong repeat activity. To standardize comparisons, relevant metrics were scaled to `[0, 1]` and combined into composite indices.
 
 **Composite scores:**
 
-- **`Digital_Engagement_Score`** — mean of scaled engagement rate, ad click rate, brand time, and UGC shares
-- **`Cust_Value_Score`** — sum of scaled monthly purchases and average spend
-- **`Brand_Rel_Score`** — mean of scaled trust, satisfaction, loyalty, and NPS
+- **`Digital_Engagement_Score`**: mean of scaled engagement rate, ad click rate, brand time, and UGC shares.
+- **`Cust_Value_Score`**: sum of scaled monthly purchases and average spend.
+- **`Brand_Rel_Score`**: mean of scaled trust, satisfaction, loyalty, and NPS.
 
-**Segmentation:**
+**Segmentation axes:**
 
-- `Eng_Segment` — terciles of engagement rate (Low / Medium / High)
-- `Value_Segment` — median split of customer value (Standard / High-Value)
-- `Influencer_Tier` — bins on influencer score (Micro / Mid-Tier / Macro)
+- `Eng_Segment`: terciles of engagement rate (Low / Medium / High).
+- `Value_Segment`: median split of customer value (Standard / High-Value).
+- `Influencer_Tier`: bins on influencer score (Micro / Mid-Tier / Macro).
 
 **Behavioral pathway features:**
 
-- `Eng_Efficiency` = engagement rate ÷ (brand time + 1) — attention quality per minute spent
-- `Ugc_Effectiveness` = UGC shares × trust score — does word-of-mouth land on trusted customers
-- `Eng_Trust_Conversion` = trust ÷ (brand time + 1) — how efficiently attention becomes affinity
-- `Click_Purchase_Efficiency` = purchases ÷ (ad CTR + 1) — how smoothly clicks convert to revenue
-- `Loyalty_Resilience` = loyalty × (1 − brand switch) — durable loyalty, penalized by churn risk
+- `Eng_Efficiency = eng_rate / (brand_time_week + 1)`: attention quality per unit of time spent.
+- `Ugc_Effectiveness = ugc_shares * trust`: tests whether word-of-mouth concentrates among high-trust buyers.
+- `Eng_Trust_Conversion = trust / (brand_time_week + 1)`: how efficiently attention converts into brand affinity.
+- `Click_Purchase_Efficiency = monthly_purchases / (ad_click_rate + 1)`: how reliably ad clicks convert into transactions.
+- `Loyalty_Resilience = loyalty * (1 - brand_switch)`: composite retention indicator combining loyalty with non-switching status.
 
 **Business outcome projections:**
 
-- `Growth_Potential` = 0.6 × value + 0.2 × loyalty + 0.2 × influencer
-- `Profit_Potential` = value × scaled trust
+- `Growth_Potential = 0.6 * value + 0.2 * loyalty + 0.2 * influencer`
+- `Profit_Potential = value * scaled_trust`
 
-The composite scores were validated by checking their intercorrelations. If they were highly correlated, they'd be measuring the same thing. They weren't:
+Intercorrelation checks confirmed that the primary composite scores captured distinct variance rather than redundant signals.
 
 ![Composite scores and their intercorrelations](/images/projects/proj-00/eda/composite-scores.png)
 
 ![Correlation matrix of agribusiness social media engagement metrics](/images/projects/proj-00/eda/correlation-matrix.png)
 
-## 2.3 Modeling
+### 2.3 Modeling and Leakage Audit
 
-Three targets, three model families, one discipline: **never leak the target into the features**.
+Three targets were evaluated across regression and classification families, with explicit auditing for feature leakage and synthetic separability.
 
-**Target 1 — Customer Value Score (regression).** I deliberately excluded any feature derived from purchases or spend, since those are components of the target. The valid feature set was customer sentiment and brand relationship.
+**Target 1 — Customer Value Score (regression).** Any feature derived directly from purchases or spend was excluded from the predictor matrix. Models were trained strictly on customer sentiment and brand relationship features:
 
 | Model | R² | RMSE |
 |---|---|---|
@@ -124,31 +118,27 @@ Three targets, three model families, one discipline: **never leak the target int
 
 ![Distribution of target variables](/images/projects/proj-00/modeling/target-distributions.png)
 
-**Target 2 — Brand Switch (binary churn classification).** Trained on `Loyalty_Resilience`, `Brand_Rel_Score`, and `Eng_Trust_Conversion`. XGBoost hit 100% accuracy — a red flag I noted rather than celebrated. On a synthetic dataset with three strongly engineered features, that's overfitting, not a real model. Logistic Regression gave the honest baseline: 94.96% accuracy.
+**Target 2 — Brand Switch (binary churn classification).** In the initial notebook experiment, the classifier was trained on `Loyalty_Resilience`, `Brand_Rel_Score`, and `Eng_Trust_Conversion`, where XGBoost reached 100% accuracy and Logistic Regression reached 94.96%. Auditing the feature definitions revealed **direct target leakage**: `Loyalty_Resilience = loyalty * (1 - brand_switch)` embeds the `brand_switch` target inside the feature formula. The 100% XGBoost score is therefore a direct consequence of target leakage combined with synthetic data separability. Before any production deployment, `Loyalty_Resilience` must be removed from the predictor set and the churn classifier retrained strictly on pre-churn behavioral and sentiment signals.
 
-**Target 3 — Value Segment (High-Value vs. Standard).** The baseline Random Forest hit 97.56% accuracy with ROC AUC 1.00. The top ten features by importance:
+**Target 3 — Value Segment (High-Value vs. Standard).** A Random Forest classifier achieved 97.56% accuracy and 1.00 ROC-AUC on this benchmark. Because `Value_Segment` is constructed deterministically from spend and purchase thresholds on synthetic records, near-perfect separability reflects clean synthetic class boundaries rather than real-world predictive certainty; out-of-time validation on live transaction logs is required before operational use.
 
 ![Top drivers of high-value customer prediction](/images/projects/proj-00/modeling/feature-importance.png)
 
-The finding is unambiguous: **followers, digital engagement, and age** account for roughly 60% of predictive importance. `Brand_Rel_Score` and `Loyalty_Resilience` carry the next tier. Gender, location, and platform are minor — a signal in itself that those aren't the levers that matter.
+Across the non-leaked demographic and engagement features, **followers, digital engagement, and age** accounted for roughly 60% of split importance, followed by brand relationship scores, while gender, location, and platform contributed minimally.
 
 ![ROC curve — baseline model](/images/projects/proj-00/modeling/roc-baseline.png)
 
-To move from prediction to explanation, I ran SHAP analysis on the churn model.
+To inspect individual feature contributions in the notebook workflow, SHAP values were computed on the fitted churn classifier. In the benchmark plots below, `Loyalty_Resilience` dominates precisely because of the leaked formula noted above, demonstrating how SHAP diagnostics surface feature-engineering leakage alongside customer-level risk explanations.
 
 ![SHAP summary: feature impact on brand switch](/images/projects/proj-00/modeling/shap-brand-switch.png)
 
 ![SHAP force plot: a single high-risk customer](/images/projects/proj-00/modeling/shap-high-risk.png)
 
-The force plot is the useful artifact here — for any individual customer, it shows exactly which features are pushing the model toward "will churn" and by how much. That's the piece that turns a black box into a call-this-customer-today list.
+## 3. The Business Outcome
 
----
+### 3.1 Platform Performance
 
-# 3. The Business Outcome
-
-## 3.1 Platform Performance
-
-Ranked by aggregate performance across engagement, conversion, spend, and trust:
+Ranked by composite performance across engagement, conversion, spend, and trust:
 
 | Platform | Aggregate score | Engagement | Ad CTR | Monthly purchases | Avg spend (GHS) | Trust |
 |---|---|---|---|---|---|---|
@@ -157,15 +147,15 @@ Ranked by aggregate performance across engagement, conversion, spend, and trust:
 | Twitter | 0.583 | 5.47 | 3.03 | 5.32 | 963 | 4.33 |
 | LinkedIn | 0.500 | 4.51 | 2.81 | 4.64 | 1,024 | 5.23 |
 
-The nuance: **no single platform wins on every metric**. Twitter wins raw engagement and click-through. Facebook wins trust. Instagram wins purchases and spend. But when you weight outcomes — which is what the business cares about — **Instagram is the platform that converts attention into money**.
+No single platform leads every metric. Twitter leads in raw engagement and click-through rate, Facebook leads in trust, and Instagram leads in monthly purchases and average spend. Weighted by commercial outcomes, **Instagram** delivers the strongest conversion from attention to revenue.
 
 ![Platform performance across engagement and purchase metrics](/images/projects/proj-00/eda/platform-performance.png)
 
 ![Follower count by social media platform](/images/projects/proj-00/eda/follower-analysis.png)
 
-## 3.2 Urban vs. Rural
+### 3.2 Urban vs. Rural Behavior
 
-I tested five metrics for statistically significant differences between urban and rural customers.
+Five metrics were tested for statistically significant differences between urban and rural observations:
 
 | Metric | Rural | Urban | p-value | Significant? |
 |---|---|---|---|---|
@@ -175,50 +165,45 @@ I tested five metrics for statistically significant differences between urban an
 | Avg spend (GHS) | 1,032 | 1,076 | 0.263 | No |
 | Trust score | 5.92 | 4.76 | 0.000 | **Yes** |
 
-The intuition "urban customers engage more" is not supported. Rural customers **trust more and purchase more** from the same platforms. This is a strategic finding: if the brand assumed urban-first marketing, they were leaving rural trust on the table.
+Engagement rates are virtually identical across locations, yet rural observations exhibit significantly higher trust (`p < 0.001`) and purchase frequency (`p = 0.005`). An urban-only campaign strategy would miss a high-trust audience segment.
 
 ![Urban vs rural digital behavior — five metrics with p-values](/images/projects/proj-00/eda/urban-vs-rural.png)
 
-Platform preference also flips by location. Rural customers cluster heavily on LinkedIn (50.8%). Urban customers are more distributed, with Twitter at 21.5% versus 11.1% for rural.
+Channel distribution also diverges by geography: rural observations concentrate on LinkedIn (50.8%), whereas urban observations spread more evenly, with Twitter at 21.5% compared to 11.1% in rural areas.
 
 ![Platform preference by location](/images/projects/proj-00/eda/platform-by-location.png)
 
-## 3.3 Customer Segmentation
+### 3.3 Customer Segmentation
 
-Three segmentation axes were computed:
+Three segmentation axes were evaluated across the 694 observations:
 
 **Engagement** (equal thirds):
 
-- High: 33% — actively engaging with content
+- High: 33% (actively engaging with content)
 - Medium: 34%
-- Low: 34% — a third of the customer base is effectively dormant
+- Low: 34% (dormant or minimal interaction)
 
-**Value** (median split): 50.4% Standard, 49.6% High-Value. The high-value half averages **6.60 purchases/month** and **GHS 1,355 spend**, versus 3.51 purchases and GHS 754 for the standard half.
+**Value** (median split): 50.4% Standard, 49.6% High-Value. The high-value half averages **6.60 purchases/month** and **GHS 1,355 spend**, compared with 3.51 purchases and GHS 754 in the standard tier.
 
-**Influencer tier**: 33% Micro, 31% Mid-Tier, 36% Macro. Roughly a third of customers have outsize reach.
+**Influencer tier**: 33% Micro, 31% Mid-Tier, 36% Macro.
 
 ![Customer segmentation across engagement, value, and influencer tiers](/images/projects/proj-00/eda/segmentation.png)
 
-**High-potential customers** — defined as top 25% on both growth and profitability potential — represent **105 customers (15.1%)**. Their projected monthly revenue contribution is **GHS 1,291,567**. Every marketing decision should ask: does this help or hurt the 105?
+**High-potential observations**, defined as the top 25% on both growth and profitability potential, represent **105 of the 694 records (15.1%)**, with a combined projected monthly revenue contribution of **GHS 1,291,567** across the modeled cohort.
 
 ![Business outcomes: growth and profitability potential](/images/projects/proj-00/eda/business-outcomes.png)
 
-## 3.4 Recommendations
+### 3.4 Recommendations
 
-1. **Shift spend toward Instagram**, which produces the highest purchase frequency and average spend. Keep Twitter for top-of-funnel reach and Facebook for trust-building. Treat LinkedIn as a rural-reach channel, not a general one.
+1. **Prioritize Instagram for direct conversion**, pairing it with Twitter for top-of-funnel reach, Facebook for trust-building, and LinkedIn for rural reach.
+2. **Audit and isolate pre-churn signals.** Across the 694 records, **370 observations** carried churn flags. After removing the leaked `Loyalty_Resilience` feature, retention outreach should prioritize accounts with declining trust, satisfaction, and engagement trends.
+3. **Target the top 15.1% potential segment with engagement campaigns.** A simulated 15% engagement lift on the high-potential segment projects a conservative **GHS 131.58 uplift per record** under partial pass-through assumptions.
+4. **Tailor messaging by geography.** Engagement levels match between urban and rural groups, while trust and purchase frequency differ significantly, warranting distinct regional creative and channel mixes.
 
-2. **Build a retention playbook around the 370 churn-flagged customers.** The SHAP force plot makes each one's risk explainable. `Loyalty_Resilience` is the top signal — low-resilience customers should be the first call.
+## 4. Engineering Notes
 
-3. **Activate the top 15% potential segment with an engagement-first campaign.** A simulated 15% engagement boost on the high-potential segment projects a **GHS 131.58 uplift per customer**. That's conservative — the model only captures a partial pass-through from engagement to value.
-
-4. **Stop treating urban and rural as one audience.** Their engagement is identical; their trust and purchase behavior is not. Different message architecture per region.
-
----
-
-# 4. Engineering Notes
-
-- **Full pipeline in one notebook** (`notebooks/Enhancing_Digital_Engagement_for_Agribusiness_Growth.ipynb`), structured as: load → clean → validate → impute → engineer → model → interpret.
+- **Pipeline notebook:** `notebooks/Enhancing_Digital_Engagement_for_Agribusiness_Growth.ipynb` covers ingestion, cleaning, validation, imputation, feature engineering, modeling, and SHAP diagnostics.
 - **Reproducibility:** `RANDOM_SEED = 42` throughout; dependencies pinned in `environment.yml`, `pyproject.toml`, and `uv.lock`.
-- **Data loading** is abstracted into `src/data/load_data.py` so the notebook is not hard-coded to a local path.
-- **Outputs are organized by phase** (`01-data-preprocessing-and-validation/`, `02-exploratory-data-analysis/`, `03-modeling-and-predictions/`) so the notebook reads like a report, not a scratchpad.
-- **Known limitation:** the churn and value-segment classifiers hit suspiciously high accuracy on this synthetic dataset. The honest baseline is Logistic Regression at ~95%. Real production deployment would require a held-out dataset with genuine class imbalance.
+- **Data abstraction:** Loading logic lives in `src/data/load_data.py` rather than hardcoded local paths.
+- **Structured outputs:** Artifacts are separated into `01-data-preprocessing-and-validation/`, `02-exploratory-data-analysis/`, and `03-modeling-and-predictions/`.
+- **Known limitations:** The dataset is synthetic, and Target 2 (`Loyalty_Resilience`) demonstrated target leakage in the initial benchmark run. Production deployment requires real historical logs, strict pre-target feature isolation, and out-of-time evaluation.

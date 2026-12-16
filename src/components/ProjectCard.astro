@@ -15,10 +15,17 @@ const { project, index, category, label, linkLabel, featured = false } = Astro.p
 const { title, tagline, description, stats = [], coverImage, thumbnail, tags = [], repoUrl, websiteUrl } = project.data;
 const summary = description || tagline;
 const href = `/projects/${project.id}/`;
-const image = coverImage || thumbnail || '/images/projects/proj-00/agribus-analytics-thumbnail.png';
+const image = coverImage || thumbnail || '/images/projects/proj-00/agribus-analytics-thumbnail-wide.webp';
 const externalUrl = repoUrl || websiteUrl;
 const number = String(index + 1).padStart(2, '0');
-const theme = ['p-forest', 'p-charcoal', 'p-teal', 'p-paper'][index % 4];
+const theme = ['p-forest', 'p-deep', 'p-pine'][index % 3];
+const dims: Record<string, { w: number; h: number }> = {
+  'proj-00-agribusiness': { w: 1400, h: 788 },
+  'proj-01-promarketa': { w: 1400, h: 583 },
+  'proj-02-four-etl-pipelines': { w: 1400, h: 1050 },
+  'proj-03-responsive-website': { w: 1400, h: 606 },
+};
+const mediaDim = dims[project.id] ?? { w: 1400, h: 788 };
 ---
 
 <article
@@ -28,7 +35,7 @@ const theme = ['p-forest', 'p-charcoal', 'p-teal', 'p-paper'][index % 4];
   style={`--d:${(index % 3) * 90}ms`}
 >
   <a href={href} class="project-media" tabindex="-1" aria-hidden="true">
-    <img src={image} alt="" loading={featured ? 'eager' : 'lazy'} decoding="async" />
+    <img src={image} alt="" width={mediaDim.w} height={mediaDim.h} loading={featured ? 'eager' : 'lazy'} decoding="async" />
     <span class="project-num mono">{number}</span>
   </a>
 
@@ -75,54 +82,24 @@ const theme = ['p-forest', 'p-charcoal', 'p-teal', 'p-paper'][index % 4];
 <style>
   .project {
     --c-bg: #0b1d17;
-    --c-bd: #173328;
+    --c-bd: rgba(255, 255, 255, 0.1);
     --c-hi: #f2f7f4;
-    --c-mid: #b3c2ba;
-    --c-lo: #7f9188;
+    --c-mid: #b8c6be;
+    --c-lo: #8ea096;
     --c-kicker: var(--mint);
     --c-read: var(--cream);
     --c-tag-bg: rgba(255, 255, 255, 0.06);
-    --c-tag-tx: #c9d4ce;
-    --c-rule: rgba(255, 255, 255, 0.08);
+    --c-tag-tx: #d2dcd6;
+    --c-rule: rgba(255, 255, 255, 0.09);
     --c-glow: rgba(2, 247, 186, 0.08);
   }
-  .p-charcoal {
-    --c-bg: #17181a;
-    --c-bd: #2a2b2e;
-    --c-hi: #f4f5f4;
-    --c-mid: #b6bbb8;
-    --c-lo: #858b88;
-    --c-kicker: var(--mint);
-    --c-read: var(--cream);
-    --c-tag-bg: rgba(255, 255, 255, 0.06);
-    --c-tag-tx: #ccd0ce;
-    --c-rule: rgba(255, 255, 255, 0.08);
+  .p-deep {
+    --c-bg: #0f241c;
+    --c-bd: rgba(255, 255, 255, 0.11);
   }
-  .p-teal {
-    --c-bg: #0b2c30;
-    --c-bd: #154349;
-    --c-hi: #effaf9;
-    --c-mid: #b0cbcb;
-    --c-lo: #7fa2a3;
-    --c-kicker: #7ef2d9;
-    --c-read: var(--cream);
-    --c-tag-bg: rgba(126, 242, 217, 0.09);
-    --c-tag-tx: #c7e6e2;
-    --c-rule: rgba(255, 255, 255, 0.1);
-    --c-glow: rgba(126, 242, 217, 0.1);
-  }
-  .p-paper {
-    --c-bg: #f5f4ee;
-    --c-bd: #e2e2d8;
-    --c-hi: #0b1a14;
-    --c-mid: #3f4f47;
-    --c-lo: #66756d;
-    --c-kicker: var(--forest);
-    --c-read: var(--forest);
-    --c-tag-bg: rgba(10, 107, 75, 0.08);
-    --c-tag-tx: #24453a;
-    --c-rule: rgba(11, 26, 20, 0.1);
-    --c-glow: rgba(10, 107, 75, 0.07);
+  .p-pine {
+    --c-bg: #132a21;
+    --c-bd: rgba(255, 255, 255, 0.12);
   }
 
   .project {
@@ -133,7 +110,6 @@ const theme = ['p-forest', 'p-charcoal', 'p-teal', 'p-paper'][index % 4];
     overflow: hidden;
     border: 1px solid var(--c-bd);
     border-radius: var(--radius-lg);
-    corner-shape: squircle;
     background: var(--c-bg);
     color: var(--c-hi);
     box-shadow: 0 24px 50px -38px rgba(0, 0, 0, 0.9);
@@ -177,7 +153,6 @@ const theme = ['p-forest', 'p-charcoal', 'p-teal', 'p-paper'][index % 4];
     left: 0.85rem;
     padding: 0.2rem 0.55rem;
     border-radius: var(--sq-sm);
-    corner-shape: squircle;
     background: rgba(7, 18, 14, 0.62);
     -webkit-backdrop-filter: blur(6px);
     backdrop-filter: blur(6px);
@@ -211,7 +186,6 @@ const theme = ['p-forest', 'p-charcoal', 'p-teal', 'p-paper'][index % 4];
     padding: 0.12rem 0.5rem;
     border: 1px solid currentColor;
     border-radius: var(--sq-sm);
-    corner-shape: squircle;
     font-size: 0.8rem;
   }
 
@@ -258,7 +232,6 @@ const theme = ['p-forest', 'p-charcoal', 'p-teal', 'p-paper'][index % 4];
   .project-tags li {
     padding: 0.2rem 0.6rem;
     border-radius: var(--sq-sm);
-    corner-shape: squircle;
     background: var(--c-tag-bg);
     color: var(--c-tag-tx);
     font-size: 0.82rem;

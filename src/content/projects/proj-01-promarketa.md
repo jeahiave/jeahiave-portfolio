@@ -18,29 +18,12 @@ tags:
   - "XGBoost"
   - "SHAP"
   - "GitHub Actions"
-thumbnail: "/images/projects/proj-01/promarketa-thumbnail.png"
+thumbnail: "/images/projects/proj-01/promarketa-thumbnail.webp"
 repoUrl: "https://github.com/jeahiave/ProMarketa-Systems"
 order: 2
 year: 2026
 status: live
 ---
-
-<div class="promarketa-hero">
-  <div class="promarketa-hero-copy">
-    <p class="promarketa-eyebrow">DATA ENGINEERING · APPLIED MACHINE LEARNING</p>
-    <h2>From synthetic interactions to testable marketing intelligence</h2>
-    <p>ProMarketa demonstrates a reproducible data workflow: generate messy customer snapshots, engineer acquisition metrics, compare churn models without time leakage, and deliver portfolio-ready analysis.</p>
-    <div class="promarketa-stat-grid">
-      <div><span class="promarketa-stat-icon">📦</span><strong>1M</strong><small>configurable default rows</small></div>
-      <div><span class="promarketa-stat-icon">🎯</span><strong>0.685</strong><small>churn ROC-AUC on held-out dates</small></div>
-      <div><span class="promarketa-stat-icon">🖼️</span><strong>10 × 4K</strong><small>Python-rendered analytics figures</small></div>
-    </div>
-  </div>
-  <figure class="promarketa-hero-art">
-    <img src="/images/projects/proj-01/promarketa-thumbnail.png" alt="Illustration of marketing channels flowing through data processing and customer analytics into revenue insights." fetchpriority="high" />
-    <figcaption>Decorative concept illustration · charts below are generated directly from project data.</figcaption>
-  </figure>
-</div>
 
 ## The project
 

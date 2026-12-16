@@ -1,10 +1,11 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import ContactFooter from '../components/ContactFooter.astro';
 ---
 
 <Layout
-  title="404 — Page Not Found | jeahiave.dev"
-  description="The requested page could not be found on jeahiave.dev."
+  title="404 — Page Not Found | Joshua Ahiave"
+  description="The requested page could not be found."
   noindex={true}
 >
   <main id="main" class="not-found">
@@ -21,6 +22,7 @@ import Layout from '../layouts/Layout.astro';
       </div>
     </div>
   </main>
+  <ContactFooter />
 </Layout>
 
 <style>

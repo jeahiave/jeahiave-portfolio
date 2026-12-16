@@ -6,7 +6,6 @@ const currentYear = new Date().getFullYear();
 
 <footer id="contact" class="contact">
   <div class="bg-grid" aria-hidden="true"></div>
-  <div class="dot-wave" aria-hidden="true"></div>
 
   <div class="shell">
     <div class="contact-main">
@@ -42,7 +41,7 @@ const currentYear = new Date().getFullYear();
           <a href={publicContact.github} target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
             <Icon name="lucide:github" aria-hidden="true" /> GitHub
           </a>
-          <a href="/resume" class="btn btn-primary">
+          <a href="/cv" class="btn btn-primary">
             <Icon name="lucide:file-text" aria-hidden="true" /> Full CV / Resume
           </a>
         </div>
@@ -57,7 +56,7 @@ const currentYear = new Date().getFullYear();
         <a href={publicContact.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
         <a href={publicContact.github} target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="/cv">CV/Resume</a>
-        <a href="#hero" class="to-top" aria-label="Back to top"><Icon name="lucide:arrow-up" aria-hidden="true" /></a>
+        <a href="#top" class="to-top" aria-label="Back to top"><Icon name="lucide:arrow-up" aria-hidden="true" /></a>
       </nav>
     </div>
   </div>
@@ -122,7 +121,7 @@ const currentYear = new Date().getFullYear();
     gap: 0.35rem;
     padding: 0.4rem 0.75rem;
     border: 1px solid var(--line-d-strong);
-    border-radius: var(--sq); corner-shape: squircle;
+    border-radius: var(--sq);
     background: transparent;
     color: var(--tx-mid);
     font-size: 0.88rem;
@@ -164,7 +163,7 @@ const currentYear = new Date().getFullYear();
     width: 2.25rem;
     height: 2.25rem;
     border: 1px solid var(--line-d-strong);
-    border-radius: var(--sq); corner-shape: squircle;
+    border-radius: var(--sq);
   }
   .to-top :global(svg) { width: 1rem; height: 1rem; }
 </style>

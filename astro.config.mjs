@@ -18,7 +18,6 @@ export default defineConfig({
         !page.endsWith('/resume'),
     }),
   ],
-  // PORTFOLIO-PROFILE §2: the "Full CV / Resume" CTA points to /resume.
   redirects: {
     '/resume': '/cv',
   },

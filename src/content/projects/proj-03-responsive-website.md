@@ -24,23 +24,6 @@ year: 2026
 status: live
 ---
 
-<div class="website-hero">
-  <div class="website-hero-copy">
-    <p class="website-eyebrow">WEB DESIGN · RESPONSIVE DEVELOPMENT</p>
-    <h2>A connected digital home for a growth partner</h2>
-    <p>ProMarketa brings data systems, digital marketing, and ecommerce together under one agency brand. The marketing site introduces that offer in a clear sequence, then adapts its layouts and content for smaller screens.</p>
-    <div class="website-metrics">
-      <div><strong>01</strong><span>Shared brand story</span></div>
-      <div><strong>03</strong><span>Distinct service paths</span></div>
-      <div><strong>↘</strong><span>Responsive layouts</span></div>
-    </div>
-  </div>
-  <figure class="website-hero-image">
-    <img src="/images/projects/proj-03/about-growth-team.webp" alt="The ProMarketa website's illustrated team artwork used in the About section." fetchpriority="high" />
-    <figcaption>About section artwork from the ProMarketa site</figcaption>
-  </figure>
-</div>
-
 ## The brief
 
 ProMarketa serves small and medium-sized businesses through three connected offers: marketing intelligence systems, digital agency services, and ecommerce solutions. The website needed to make that breadth understandable without presenting the offers as unrelated businesses.

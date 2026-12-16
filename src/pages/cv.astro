@@ -24,7 +24,6 @@ const projects = (await getCollection('projects', ({ data }) => data.status !== 
 
 <BaseLayout title="CV / Resume — Joshua Elikplim Ahiave" noindex={true}>
   <div class="cv-shell">
-    <!-- Top Utility Bar (Hidden when printing) -->
     <div class="cv-toolbar print:hidden">
       <div class="cv-toolbar-inner">
         <a href="/" class="cv-back-link">← Back to Portfolio</a>
@@ -39,9 +38,7 @@ const projects = (await getCollection('projects', ({ data }) => data.status !== 
       </div>
     </div>
 
-    <!-- Printable Document Sheet -->
     <main id="main" class="cv-sheet">
-      <!-- Header / Identity -->
       <header class="cv-header">
         <div>
           <h1 class="cv-name">{publicContact.fullName}</h1>
@@ -84,14 +81,12 @@ const projects = (await getCollection('projects', ({ data }) => data.status !== 
         </ul>
       </header>
 
-      <!-- Profile / Career Objective -->
       <section class="cv-section">
         <h2 class="cv-section-title">Professional Profile</h2>
         <p class="cv-paragraph">{aboutContent.lead.before}{aboutContent.lead.emphasis}</p>
         <p class="cv-paragraph">{aboutContent.careerObjective}</p>
       </section>
 
-      <!-- Education -->
       <section class="cv-section">
         <h2 class="cv-section-title">Education</h2>
         <div class="space-y-4">
@@ -134,7 +129,6 @@ const projects = (await getCollection('projects', ({ data }) => data.status !== 
         </div>
       </section>
 
-      <!-- Core Skills -->
       <section class="cv-section">
         <h2 class="cv-section-title">Core Skills & Technical Stack</h2>
         <div class="cv-skills-grid">
@@ -151,7 +145,6 @@ const projects = (await getCollection('projects', ({ data }) => data.status !== 
         </div>
       </section>
 
-      <!-- Professional Experience & Leadership -->
       <section class="cv-section">
         <h2 class="cv-section-title">Professional Experience & Leadership</h2>
         <div class="space-y-5">
@@ -199,7 +192,6 @@ const projects = (await getCollection('projects', ({ data }) => data.status !== 
         </div>
       </section>
 
-      <!-- Selected Case Studies -->
       <section class="cv-section">
         <h2 class="cv-section-title">Selected Technical Projects</h2>
         <div class="space-y-3">
@@ -219,7 +211,6 @@ const projects = (await getCollection('projects', ({ data }) => data.status !== 
         </div>
       </section>
 
-      <!-- Technical Certifications -->
       <section class="cv-section">
         <h2 class="cv-section-title">Technical Certifications & Workshops</h2>
         <ul class="cv-cert-list">
@@ -247,7 +238,6 @@ const projects = (await getCollection('projects', ({ data }) => data.status !== 
         </ul>
       </section>
 
-      <!-- Leadership Honours & Foundational Workshops -->
       <section id="honours" class="cv-section">
         <h2 class="cv-section-title">Leadership Honours & Foundational Skills Workshops</h2>
         <ul class="cv-cert-list">
@@ -312,38 +302,6 @@ const projects = (await getCollection('projects', ({ data }) => data.status !== 
     color: #02f7ba;
     text-decoration: underline;
     text-underline-offset: 4px;
-  }
-
-  .cv-toolbar-secondary {
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    color: rgba(255, 255, 255, 0.85);
-    text-decoration: none;
-    padding: 0.45rem 0.8rem;
-    border: 1px solid rgba(255, 255, 255, 0.22);
-    border-radius: 0.45rem;
-  }
-
-  .cv-toolbar-secondary:hover {
-    border-color: #02f7ba;
-    color: #ffffff;
-  }
-
-  .cv-print-btn {
-    font-family: var(--font-mono);
-    font-size: 0.76rem;
-    font-weight: 600;
-    background: #f5ffa1;
-    color: #0a1a14;
-    border: none;
-    border-radius: 0.45rem;
-    padding: 0.5rem 0.95rem;
-    cursor: pointer;
-    transition: background-color 150ms ease;
-  }
-
-  .cv-print-btn:hover {
-    background: #02f7ba;
   }
 
   .cv-sheet {

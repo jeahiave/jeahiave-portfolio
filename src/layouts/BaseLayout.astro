@@ -1,5 +1,5 @@
 ---
-// Minimal shell (no site header) — used by the printable /cv page.
+// Minimal shell (no site header) used by the printable /cv page.
 import '../styles/global.css';
 import SiteHead from '../components/SiteHead.astro';
 
@@ -16,9 +16,10 @@ const { title, description, image, noindex } = Astro.props;
 <!doctype html>
 <html lang="en">
   <head>
-    <SiteHead title={`${title} | jeahiave.dev`} description={description} image={image} noindex={noindex} />
+    <SiteHead title={`${title} | Joshua Ahiave`} description={description} image={image} noindex={noindex} />
   </head>
   <body>
+    <a class="skip-link" href="#main">Skip to content</a>
     <slot />
   </body>
 </html>

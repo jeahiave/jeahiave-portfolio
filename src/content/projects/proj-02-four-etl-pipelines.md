@@ -18,30 +18,13 @@ tags:
   - "SQLite"
   - "PostgreSQL"
   - "GitHub Actions"
-coverImage: "/images/projects/proj-02/etl-pipelines-thumbnail.png"
-thumbnail: "/images/projects/proj-02/etl-pipelines-thumbnail.png"
+coverImage: "/images/projects/proj-02/etl-pipelines-thumbnail.webp"
+thumbnail: "/images/projects/proj-02/etl-pipelines-thumbnail.webp"
 repoUrl: "https://github.com/jeahiave/DSA-Portfolio/tree/main/proj-01-basic-to-advanced-data-eng-ETL-pipelines"
 order: 3
 year: 2026
 status: live
 ---
-
-<div class="etl-hero">
-  <div class="etl-hero-copy">
-    <p class="etl-eyebrow">DATA ENGINEERING · ETL · ANALYTICS</p>
-    <h2>Four real data sources, four distinct loading problems</h2>
-    <p>This portfolio case study moves from flattening a small mock API response to refreshing financial data and safely merging a rolling earthquake feed. Each pipeline validates its records before loading them into a typed relational table.</p>
-    <div class="etl-stat-grid">
-      <div><strong>04</strong><small>separate pipelines</small></div>
-      <div><strong>SQLite + Postgres</strong><small>supported databases</small></div>
-      <div><strong>30 hours</strong><small>scheduled freshness check</small></div>
-    </div>
-  </div>
-  <figure class="etl-hero-art">
-    <img src="/images/projects/proj-02/etl-pipelines-thumbnail.png" alt="Illustration of employee, university, earthquake, and market data flowing through extract, transform, and load stages into a database and analytics." fetchpriority="high" />
-    <figcaption>Generated concept art for the project card. The analysis charts below are plotted from captured source data.</figcaption>
-  </figure>
-</div>
 
 ## Pipeline overview
 

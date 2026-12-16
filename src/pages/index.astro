@@ -10,8 +10,6 @@ import ContactFooter from '../components/ContactFooter.astro';
 import { getCollection } from 'astro:content';
 import { caseStudyMeta } from '../data/profile';
 
-// Every published case study, in frontmatter `order`. Unfinished preview slots are
-// intentionally not rendered (PORTFOLIO-PROFILE §10: no broken links on the homepage).
 const projects = (await getCollection('projects', ({ data }) => data.status !== 'archived')).sort(
   (a, b) => a.data.order - b.data.order,
 );
