@@ -21,10 +21,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
 
       - name: Setup Node.js 22 LTS
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
         with:
           node-version-file: '.nvmrc'
           cache: npm
@@ -45,23 +47,36 @@ jobs:
           printf 'jeahiave.promarketa.com\n' > ./dist/CNAME
           touch ./dist/.nojekyll
 
-      - name: Verify CNAME and critical outputs
+      - name: Verify critical outputs, Hostinger/GitHub files, CSP & privacy
         run: |
           test -f dist/index.html
           test -f dist/404.html
+          test -f dist/sitemap-index.xml
+          test -f dist/robots.txt
+          test -f dist/.htaccess
           test -f dist/CNAME
           test -f dist/.nojekyll
+          test -f dist/og-default.png
           grep -qx 'jeahiave.promarketa.com' dist/CNAME
+          grep -q 'https://jeahiave.promarketa.com/' dist/sitemap-0.xml
+          ! grep -q 'jeahiave.dev.promarketa.com' dist/index.html
+          grep -qi 'http-equiv="content-security-policy"' dist/index.html
+          grep -q 'sha256-' dist/index.html
+          grep -qi 'name="robots" content="noindex, nofollow"' dist/cv/index.html
+          ! grep -q '/cv' dist/sitemap-0.xml
+          ! grep -qi 'name="generator"' dist/index.html
+          test -z "$(find dist -iname '*.pdf' -o -iname '.env*' -o -iname '*.pem' -o -iname '*.key' -o -name '*:Zone.Identifier')"
 
       - name: Upload GitHub Pages artifact
         if: (vars.DEPLOY_TARGET || 'github-pages') == 'github-pages'
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
           path: dist/
+          include-hidden-files: true
 
       - name: Upload Hostinger artifact (preserving .htaccess)
         if: vars.DEPLOY_TARGET == 'hostinger'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: hostinger-dist
           path: dist/
@@ -83,7 +98,7 @@ jobs:
     steps:
       - name: Publish to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
 
   deploy-hostinger:
     name: Deploy to Hostinger via FTPS
@@ -95,13 +110,13 @@ jobs:
       url: https://jeahiave.promarketa.com
     steps:
       - name: Download verified dist artifact
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: hostinger-dist
           path: dist/
 
       - name: Sync dist/ to Hostinger over encrypted FTPS
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        uses: SamKirkland/FTP-Deploy-Action@110f9186c050f71550953127052e77650219c287 # v4.4.0
         with:
           server: ${{ secrets.HOSTINGER_FTP_SERVER }}
           username: ${{ secrets.HOSTINGER_FTP_USERNAME }}
