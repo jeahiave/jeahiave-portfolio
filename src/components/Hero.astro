@@ -43,14 +43,32 @@ const ctaClass = { primary: 'btn-primary', light: 'btn-light', ghost: 'btn-ghost
 
 <section id="hero" class="hero">
   <div class="bg-grid" aria-hidden="true"></div>
+  <div class="hero-ambient" aria-hidden="true"></div>
+
+  <svg class="hero-flow" viewBox="0 0 1440 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="hero-flow-pulse" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#02f7ba" stop-opacity="0" />
+        <stop offset="35%" stop-color="#02f7ba" stop-opacity="0.38" />
+        <stop offset="70%" stop-color="#f5ffa1" stop-opacity="0.22" />
+        <stop offset="100%" stop-color="#f5ffa1" stop-opacity="0" />
+      </linearGradient>
+    </defs>
+    <g fill="none">
+      <path class="flow-rail" d="M-20 140 C 300 140, 420 360, 720 380 S 1180 300, 1460 320" />
+      <path class="flow-rail" d="M-20 300 C 260 300, 460 390, 720 400 S 1160 520, 1460 500" />
+      <path class="flow-rail" d="M-20 520 C 320 520, 440 420, 720 410 S 1200 640, 1460 660" />
+      <path class="flow-rail" d="M-20 680 C 300 690, 480 440, 720 420 S 1140 180, 1460 160" />
+
+      <path class="flow-pulse" pathLength="550" style="--t:15s; --delay:-3s" d="M-20 140 C 300 140, 420 360, 720 380 S 1180 300, 1460 320" />
+      <path class="flow-pulse" pathLength="550" style="--t:19s; --delay:-9s" d="M-20 300 C 260 300, 460 390, 720 400 S 1160 520, 1460 500" />
+      <path class="flow-pulse" pathLength="550" style="--t:23s; --delay:-14s" d="M-20 520 C 320 520, 440 420, 720 410 S 1200 640, 1460 660" />
+      <path class="flow-pulse" pathLength="550" style="--t:17s; --delay:-6s" d="M-20 680 C 300 690, 480 440, 720 420 S 1140 180, 1460 160" />
+    </g>
+  </svg>
 
   <div class="shell hero-grid">
     <div class="hero-copy">
-      <div class="avail-pill fade-up" style="--d:100ms">
-        <span class="status-dot" aria-hidden="true"></span>
-        <span>Available for remote &amp; international roles, contracts, and partnerships</span>
-      </div>
-
       <h1 class="hero-title" aria-label={heroContent.headline.map((s) => s.text).join('')}>
         <span class="rise-line" aria-hidden="true">
           <span style="--d:160ms">
@@ -87,17 +105,21 @@ const ctaClass = { primary: 'btn-primary', light: 'btn-light', ghost: 'btn-ghost
     </div>
 
     <div class="hero-visual fade-up" style="--d:220ms">
-      <div class="portrait-frame">
+      <a href="/#about" class="portrait-link" aria-label={`About ${publicContact.fullName}`}>
         <Image
           src={heroImage}
           alt={`Portrait of ${publicContact.fullName}`}
           class="portrait"
           widths={[420, 640, 860]}
-          sizes="(max-width: 768px) 78vw, 400px"
+          sizes="(max-width: 768px) 78vw, 410px"
           loading="eager"
           fetchpriority="high"
         />
-      </div>
+        <span class="portrait-cue" aria-hidden="true">
+          About me
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6" /></svg>
+        </span>
+      </a>
 
       <dl class="hero-metrics" aria-label="Selected project benchmarks">
         {highlights.map((m) => (
@@ -149,18 +171,54 @@ const ctaClass = { primary: 'btn-primary', light: 'btn-light', ghost: 'btn-ghost
     color: var(--tx-hi);
   }
 
-  .avail-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.55rem;
-    margin-bottom: 1.25rem;
-    padding: 0.35rem 0.8rem;
-    border: 1px solid rgba(2, 247, 186, 0.24);
-    border-radius: var(--sq-sm);
-    background: rgba(2, 247, 186, 0.06);
-    color: var(--tx-mid);
-    font-size: 0.85rem;
-    line-height: 1.35;
+  .hero .bg-grid {
+    animation: hero-grid-drift 48s linear infinite;
+  }
+  @keyframes hero-grid-drift {
+    to { background-position: 64px 64px, 64px 64px; }
+  }
+
+  .hero-ambient {
+    position: absolute;
+    z-index: -1;
+    top: -8%;
+    right: -6%;
+    width: min(62vw, 760px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(2, 247, 186, 0.08) 0%, rgba(2, 247, 186, 0.025) 42%, transparent 68%);
+    filter: blur(18px);
+    pointer-events: none;
+    animation: hero-ambient-drift 18s ease-in-out infinite alternate;
+  }
+  @keyframes hero-ambient-drift {
+    0% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.72; }
+    100% { transform: translate3d(-4%, 5%, 0) scale(1.06); opacity: 1; }
+  }
+
+  .hero-flow {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+  .flow-rail {
+    stroke: rgba(255, 255, 255, 0.045);
+    stroke-width: 1;
+  }
+  .flow-pulse {
+    stroke: url(#hero-flow-pulse);
+    stroke-width: 1.35;
+    stroke-linecap: round;
+    stroke-dasharray: 70 480;
+    animation: hero-flow-move var(--t) linear infinite;
+    animation-delay: var(--delay, 0s);
+  }
+  @keyframes hero-flow-move {
+    from { stroke-dashoffset: 550; }
+    to { stroke-dashoffset: 0; }
   }
 
   .hero-grid {
@@ -223,23 +281,92 @@ const ctaClass = { primary: 'btn-primary', light: 'btn-light', ghost: 'btn-ghost
     gap: 0.9rem;
     justify-items: center;
   }
-  .portrait-frame {
+  .portrait-link {
     position: relative;
-    width: min(76vw, 380px, 46svh);
+    display: block;
+    width: min(76vw, 410px, 48svh);
     aspect-ratio: 4 / 5;
-    overflow: hidden;
-    border: 1px solid var(--line-d-strong);
-    border-radius: var(--radius-lg);
-    background: radial-gradient(circle at 50% 35%, #122d22 0%, #07120e 78%);
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .portrait-link::before {
+    content: '';
+    position: absolute;
+    inset: 8% 4% 6%;
+    z-index: 0;
+    border-radius: 50%;
+    background: radial-gradient(circle at 50% 45%, rgba(2, 247, 186, 0.11), transparent 62%);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 450ms var(--ease-out);
+  }
+  .portrait-link:hover::before,
+  .portrait-link:focus-visible::before {
+    opacity: 1;
+  }
+  .portrait-link:focus-visible {
+    outline: 2px solid var(--mint);
+    outline-offset: 6px;
+    border-radius: var(--radius);
   }
   .portrait {
+    position: relative;
+    z-index: 1;
     width: 100%;
     height: 100%;
-    object-fit: cover;
-    object-position: 50% 18%;
+    object-fit: contain;
+    object-position: 50% 100%;
     mix-blend-mode: lighten;
-    -webkit-mask-image: linear-gradient(180deg, #000 84%, transparent 100%);
-    mask-image: linear-gradient(180deg, #000 84%, transparent 100%);
+    -webkit-mask-image: linear-gradient(180deg, #000 78%, transparent 100%);
+    mask-image: linear-gradient(180deg, #000 78%, transparent 100%);
+    transition: transform 420ms var(--ease-out), filter 420ms ease;
+  }
+  .portrait-link:hover .portrait,
+  .portrait-link:focus-visible .portrait {
+    transform: translateY(-4px) scale(1.022);
+    filter: brightness(1.05) contrast(1.02);
+  }
+  .portrait-cue {
+    position: absolute;
+    left: 50%;
+    bottom: 0.75rem;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.38rem;
+    padding: 0.34rem 0.72rem;
+    border: 1px solid rgba(2, 247, 186, 0.35);
+    border-radius: var(--sq-sm);
+    background: rgba(7, 18, 14, 0.78);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    color: var(--tx-hi);
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    line-height: 1.2;
+    white-space: nowrap;
+    opacity: 0;
+    transform: translate(-50%, 6px);
+    transition: opacity 320ms var(--ease-out), transform 320ms var(--ease-out), border-color 240ms ease;
+  }
+  .portrait-cue svg {
+    width: 0.85rem;
+    height: 0.85rem;
+    color: var(--mint);
+  }
+  .portrait-link:hover .portrait-cue,
+  .portrait-link:focus-visible .portrait-cue {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+  @media (hover: none) {
+    .portrait-cue {
+      opacity: 0.82;
+      transform: translate(-50%, 0);
+    }
   }
 
   .hero-metrics {
@@ -326,6 +453,11 @@ const ctaClass = { primary: 'btn-primary', light: 'btn-light', ghost: 'btn-ghost
   @keyframes marquee { to { transform: translateX(-50%); } }
 
   @media (prefers-reduced-motion: reduce) {
-    .marquee-track { animation: none; }
+    .marquee-track,
+    .hero .bg-grid,
+    .hero-ambient,
+    .flow-pulse { animation: none; }
+    .portrait-link:hover .portrait,
+    .portrait-link:focus-visible .portrait { transform: none; }
   }
 </style>

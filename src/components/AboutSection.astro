@@ -1,5 +1,11 @@
 ---
 import { aboutContent, philosophyIntro, philosophyPrinciples } from '../data/profile';
+const journey = [
+  { period: '2016', milestone: 'BA (Hons) English · KNUST' },
+  { period: '2017+', milestone: 'Technical Writing & SME Advisory' },
+  { period: '2025', milestone: 'MSc Business Analytics · UG' },
+  { period: 'Present', milestone: 'ProMarketa & Data Engineering' },
+] as const;
 ---
 
 <section id="about" class="section section--light about">
@@ -8,9 +14,10 @@ import { aboutContent, philosophyIntro, philosophyPrinciples } from '../data/pro
       <div class="about-side">
         <header data-reveal>
           <h2 class="section-title">About me</h2>
+          <span class="about-rule" aria-hidden="true"></span>
         </header>
 
-        <article class="objective" data-reveal style="--d:80ms">
+        <article class="objective" data-reveal data-spotlight style="--d:80ms">
           <div class="objective-glow" aria-hidden="true"></div>
           <div class="objective-inner">
             <h3 class="objective-title">Career Objectives</h3>
@@ -31,6 +38,15 @@ import { aboutContent, philosophyIntro, philosophyPrinciples } from '../data/pro
         {aboutContent.paragraphs.map((p, i) => (
           <p class="about-p" data-reveal style={`--d:${(i + 1) * 80}ms`}>{p}</p>
         ))}
+
+        <ol class="about-journey" aria-label="Career trajectory" data-reveal style="--d:240ms">
+          {journey.map((step) => (
+            <li class="journey-step">
+              <span class="journey-period">{step.period}</span>
+              <span class="journey-milestone">{step.milestone}</span>
+            </li>
+          ))}
+        </ol>
       </div>
     </div>
 
@@ -42,7 +58,7 @@ import { aboutContent, philosophyIntro, philosophyPrinciples } from '../data/pro
 
       <div class="principles">
         {philosophyPrinciples.map((p, i) => (
-          <details class="principle" data-reveal style={`--d:${i * 80}ms`}>
+          <details class="principle" open={i === 0} data-reveal style={`--d:${i * 80}ms`}>
             <summary class="principle-bar">
               <span class="principle-num">{p.number}</span>
               <span class="principle-title">{p.title}</span>
@@ -62,26 +78,70 @@ import { aboutContent, philosophyIntro, philosophyPrinciples } from '../data/pro
 
 <style>
   .about {
+    position: relative;
+    overflow: hidden;
     border-top: 1px solid var(--line-l);
     padding-block: clamp(3.5rem, 6vw, 5rem);
     interpolate-size: allow-keywords;
+  }
+  .about::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image: radial-gradient(rgba(11, 26, 20, 0.06) 1px, transparent 1px);
+    background-size: 28px 28px;
+    -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 38%, #000 25%, transparent 82%);
+    mask-image: radial-gradient(ellipse 85% 75% at 50% 38%, #000 25%, transparent 82%);
   }
 
   .about-grid { display: grid; gap: 2rem 3.5rem; }
   @media (min-width: 960px) {
     .about-grid { grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); align-items: start; }
+    .about-body {
+      border-left: 1px solid var(--line-l-strong);
+      padding-left: clamp(1.25rem, 2.5vw, 2rem);
+    }
   }
 
   .about-side { display: grid; gap: 1.5rem; }
 
+  .about-rule {
+    display: block;
+    width: 3.5rem;
+    height: 3px;
+    margin-top: 0.85rem;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--forest), var(--mint));
+    transform-origin: left center;
+    transform: scaleX(0);
+    transition: transform 700ms var(--ease-out) 120ms;
+  }
+  .about-side header.is-in .about-rule {
+    transform: scaleX(1);
+  }
+
   .about-lead {
+    position: relative;
     margin: 0 0 1.1rem;
+    padding-top: 0.75rem;
     font-family: var(--font-display);
     font-size: clamp(1.2rem, 1.9vw, 1.5rem);
     font-weight: 500;
     line-height: 1.4;
     letter-spacing: -0.02em;
     color: var(--ink-text);
+  }
+  .about-lead::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 2.25rem;
+    height: 2px;
+    border-radius: 999px;
+    background: var(--forest);
   }
   .lead-em { font-weight: 600; }
 
@@ -91,15 +151,75 @@ import { aboutContent, philosophyIntro, philosophyPrinciples } from '../data/pro
     font-size: 1.04rem;
     line-height: 1.72;
   }
-  .about-p:last-child { margin-bottom: 0; }
+  .about-p:last-of-type { margin-bottom: 0; }
+
+  .about-journey {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.65rem;
+    margin: 1.5rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  @media (min-width: 1180px) {
+    .about-journey { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+  .journey-step {
+    position: relative;
+    display: grid;
+    gap: 0.28rem;
+    align-content: start;
+    padding: 0.75rem 0.85rem;
+    border: 1px solid var(--line-l-strong);
+    border-radius: var(--radius-sm);
+    background: rgba(255, 255, 255, 0.72);
+    transition: transform 280ms var(--ease-out), border-color 240ms ease, background-color 240ms ease, box-shadow 280ms ease;
+  }
+  .journey-step:hover {
+    transform: translateY(-2px);
+    border-color: rgba(10, 107, 75, 0.45);
+    background: #fff;
+    box-shadow: 0 12px 24px -18px rgba(10, 107, 75, 0.35);
+  }
+  .journey-period {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.38rem;
+    color: var(--forest);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+  .journey-period::before {
+    content: '';
+    width: 0.4rem;
+    height: 0.4rem;
+    border-radius: 50%;
+    background: var(--mint-600);
+  }
+  .journey-milestone {
+    color: var(--ink-text);
+    font-size: 0.84rem;
+    font-weight: 500;
+    line-height: 1.35;
+  }
 
   /* Dark ink card set into the light section */
   .objective {
     position: relative;
     overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.08);
     border-radius: var(--radius-lg);
     background: var(--ink-850);
     color: var(--tx-hi);
+    box-shadow: 0 18px 40px -28px rgba(7, 18, 14, 0.65);
+    transition: border-color 320ms ease, transform 360ms var(--ease-out), box-shadow 360ms ease;
+  }
+  .objective:hover {
+    border-color: rgba(2, 247, 186, 0.28);
+    transform: translateY(-2px);
+    box-shadow: 0 24px 48px -28px rgba(7, 18, 14, 0.78);
   }
   .objective-glow {
     position: absolute;
@@ -109,6 +229,11 @@ import { aboutContent, philosophyIntro, philosophyPrinciples } from '../data/pro
     border-radius: 50%;
     background: radial-gradient(circle, rgba(2, 247, 186, 0.16), transparent 60%);
     pointer-events: none;
+    animation: obj-drift 14s ease-in-out infinite alternate;
+  }
+  @keyframes obj-drift {
+    0% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.8; }
+    100% { transform: translate3d(-10%, -8%, 0) scale(1.08); opacity: 1; }
   }
   .objective-inner { position: relative; padding: clamp(1.5rem, 3vw, 2.25rem); }
   .objective-title {
@@ -130,8 +255,21 @@ import { aboutContent, philosophyIntro, philosophyPrinciples } from '../data/pro
     border-color: rgba(2, 247, 186, 0.3);
     background: rgba(2, 247, 186, 0.06);
     font-size: 0.88rem;
+    transition: border-color 240ms ease, background-color 240ms ease, transform 240ms var(--ease-out);
+  }
+  .objective-roles .chip:hover {
+    border-color: rgba(2, 247, 186, 0.55);
+    background: rgba(2, 247, 186, 0.12);
+    transform: translateY(-1px);
+  }
+  .objective-roles .status-dot {
+    animation: dot-breathe 3.4s ease-in-out infinite;
   }
   .objective-roles .status-dot::after { animation: none; }
+  @keyframes dot-breathe {
+    0%, 100% { opacity: 0.75; transform: scale(0.95); }
+    50% { opacity: 1; transform: scale(1.15); }
+  }
 
   /* Philosophy accordion */
   .philosophy { margin-top: clamp(2.5rem, 5vw, 3.5rem); }
@@ -155,9 +293,13 @@ import { aboutContent, philosophyIntro, philosophyPrinciples } from '../data/pro
     border-radius: var(--radius);
     background: #fff;
     box-shadow: 0 10px 30px -24px rgba(11, 26, 20, 0.35);
-    transition: border-color 300ms ease, box-shadow 300ms ease;
+    transition: border-color 300ms ease, transform 300ms var(--ease-out), box-shadow 300ms ease;
   }
-  .principle:hover { border-color: rgba(10, 107, 75, 0.45); }
+  .principle:hover {
+    border-color: rgba(10, 107, 75, 0.45);
+    transform: translateY(-2px);
+    box-shadow: 0 16px 34px -24px rgba(11, 26, 20, 0.42);
+  }
   .principle[open] {
     border-color: var(--ink-850);
     box-shadow: 0 22px 40px -26px rgba(7, 18, 14, 0.55);
@@ -205,6 +347,10 @@ import { aboutContent, philosophyIntro, philosophyPrinciples } from '../data/pro
     font-weight: 600;
     transition: background-color 300ms ease, color 300ms ease;
   }
+  .principle:not([open]):hover .principle-num {
+    background: var(--forest);
+    color: #fff;
+  }
   .principle[open] .principle-num { background: var(--mint); color: var(--ink-900); }
 
   .principle-title {
@@ -228,7 +374,7 @@ import { aboutContent, philosophyIntro, philosophyPrinciples } from '../data/pro
     transition: transform 400ms var(--ease-out), border-color 300ms ease, color 300ms ease;
   }
   .principle-arrow svg { width: 1rem; height: 1rem; }
-  .principle-bar:hover .principle-arrow { border-color: var(--forest); color: var(--forest); }
+  .principle-bar:hover .principle-arrow { border-color: var(--forest); color: var(--forest); transform: translateY(1px); }
   .principle[open] .principle-arrow { transform: rotate(180deg); border-color: rgba(2, 247, 186, 0.45); color: var(--mint); }
 
   .principle-body { padding: 1rem 1.15rem 1.2rem; }
@@ -245,6 +391,12 @@ import { aboutContent, philosophyIntro, philosophyPrinciples } from '../data/pro
   @keyframes unfold { from { opacity: 0; transform: translateY(-6px); } }
 
   @media (prefers-reduced-motion: reduce) {
+    .about-rule { transform: scaleX(1); transition: none; }
+    .objective-glow,
+    .objective-roles .status-dot { animation: none; }
+    .principle,
+    .journey-step,
+    .objective,
     .principle::details-content { transition: none; }
     .principle[open] .principle-body { animation: none; }
   }

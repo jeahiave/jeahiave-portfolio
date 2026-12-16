@@ -52,7 +52,7 @@ export const publicContact = {
   domain: 'jeahiave.promarketa.com',
   handles: ['@jeahiave'],
   headline: 'Data Engineer, Business Analyst & Digital Operations Strategist',
-  location: 'Ghana · Available for Remote & International Roles',
+  location: 'Ghana · Available for Remote & International Roles, Contract, and Partnerships',
   timezone: 'GMT / UTC+0',
   availabilityAlt: 'Remote Consulting',
   email: 'jeahiave.dev@gmail.com',
