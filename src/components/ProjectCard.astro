@@ -18,7 +18,14 @@ const href = `/projects/${project.id}/`;
 const image = coverImage || thumbnail || '/images/projects/proj-00/agribus-analytics-thumbnail-wide.webp';
 const externalUrl = repoUrl || websiteUrl;
 const number = String(index + 1).padStart(2, '0');
-const theme = ['p-forest', 'p-deep', 'p-pine'][index % 3];
+const projectThemes: Record<string, string> = {
+  'proj-00-agribusiness': 'p-forest',
+  'proj-01-promarketa': 'p-charcoal',
+  'proj-02-four-etl-pipelines': 'p-charcoal-raised',
+  'proj-03-responsive-website': 'p-web-dark',
+  'proj-04-administrative-operations': 'p-forest-soft',
+};
+const theme = projectThemes[project.id] ?? 'p-charcoal-raised';
 const dims: Record<string, { w: number; h: number }> = {
   'proj-00-agribusiness': { w: 1400, h: 788 },
   'proj-01-promarketa': { w: 1400, h: 583 },
@@ -35,7 +42,7 @@ const mediaDim = dims[project.id] ?? { w: 1400, h: 788 };
   style={`--d:${(index % 3) * 90}ms`}
 >
   <a href={href} class="project-media" tabindex="-1" aria-hidden="true">
-    <img src={image} alt="" width={mediaDim.w} height={mediaDim.h} loading={featured ? 'eager' : 'lazy'} decoding="async" />
+    <img src={image} alt="" width={mediaDim.w} height={mediaDim.h} loading={index === 0 ? 'eager' : 'lazy'} decoding="async" />
     <span class="project-num mono">{number}</span>
   </a>
 
@@ -81,27 +88,43 @@ const mediaDim = dims[project.id] ?? { w: 1400, h: 788 };
 
 <style>
   .project {
-    --c-bg: #0b1d17;
+    --c-bg: #0D1012;
     --c-bd: rgba(255, 255, 255, 0.1);
-    --c-hi: #f2f7f4;
-    --c-mid: #b8c6be;
-    --c-lo: #8ea096;
+    --c-hi: #f2f5f5;
+    --c-mid: #b9c4c4;
+    --c-lo: #8d9c9d;
     --c-kicker: var(--mint);
     --c-read: var(--cream);
     --c-tag-bg: rgba(255, 255, 255, 0.06);
-    --c-tag-tx: #d2dcd6;
+    --c-tag-tx: #d2dbdb;
     --c-rule: rgba(255, 255, 255, 0.09);
-    --c-glow: rgba(2, 247, 186, 0.08);
+    --c-glow: rgba(53, 230, 176, 0.08);
   }
-  .p-deep {
-    --c-bg: #0f241c;
-    --c-bd: rgba(255, 255, 255, 0.11);
+  .p-charcoal { --c-bg: var(--ink-900); }
+  .p-charcoal-raised { --c-bg: var(--ink-850); }
+  .p-forest {
+    --c-bg: var(--forest-deep);
+    --c-bd: rgba(91, 195, 159, 0.24);
+    --c-glow: rgba(53, 230, 176, 0.1);
   }
-  .p-pine {
-    --c-bg: #132a21;
-    --c-bd: rgba(255, 255, 255, 0.12);
+  .p-forest-soft {
+    --c-bg: color-mix(in srgb, var(--forest-deep) 85%, #FFFFFF);
+    --c-bd: rgba(91, 195, 159, 0.24);
+    --c-glow: rgba(53, 230, 176, 0.1);
   }
-
+  .p-web-dark {
+    --c-bg: #1C252A;
+    --c-hi: #F1F4F8;
+    --c-mid: #C2CBD5;
+    --c-lo: #A7B2BE;
+    --c-kicker: #AFC6E9;
+    --c-read: #DCE6F6;
+    --c-tag-bg: rgba(173, 195, 226, 0.12);
+    --c-tag-tx: #DCE6F2;
+    --c-rule: rgba(219, 230, 246, 0.16);
+    --c-glow: rgba(127, 164, 218, 0.1);
+    --c-bd: rgba(180, 199, 226, 0.2);
+  }
   .project {
     position: relative;
     display: flex;
@@ -120,6 +143,8 @@ const mediaDim = dims[project.id] ?? { w: 1400, h: 788 };
     border-color: color-mix(in srgb, var(--c-kicker) 45%, var(--c-bd));
     box-shadow: 0 34px 60px -34px rgba(0, 0, 0, 0.95);
   }
+  .p-web-dark .project-media { background: #101B2D; }
+  .p-web-dark .project-body { background: #252B31; }
   .project[data-spotlight]::before {
     background: radial-gradient(380px circle at var(--mx) var(--my), var(--c-glow), transparent 45%);
   }
@@ -135,7 +160,7 @@ const mediaDim = dims[project.id] ?? { w: 1400, h: 788 };
     display: block;
     aspect-ratio: 2.2 / 1;
     overflow: hidden;
-    background: #eef2ec;
+    background: #edf1f1;
     -webkit-mask-image: var(--fade);
     mask-image: var(--fade);
   }
@@ -153,7 +178,7 @@ const mediaDim = dims[project.id] ?? { w: 1400, h: 788 };
     left: 0.85rem;
     padding: 0.2rem 0.55rem;
     border-radius: var(--sq-sm);
-    background: rgba(7, 18, 14, 0.62);
+    background: rgba(13, 16, 18, 0.66);
     -webkit-backdrop-filter: blur(6px);
     backdrop-filter: blur(6px);
     color: #fff;
@@ -258,7 +283,7 @@ const mediaDim = dims[project.id] ?? { w: 1400, h: 788 };
       display: grid;
       grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     }
-    .project--featured .project-media { aspect-ratio: auto; min-height: 100%; max-height: 22rem; background: #f1f4ef; }
+    .project--featured .project-media { aspect-ratio: auto; min-height: 100%; max-height: 22rem; background: #f0f3f3; }
     .project--featured .project-media img { object-fit: contain; padding: 1rem 2.5rem 1rem 1rem; }
     .project--featured .project-media {
       --fade: linear-gradient(90deg, #000 40%, rgba(0, 0, 0, 0.6) 65%, rgba(0, 0, 0, 0.15) 88%, transparent 100%);

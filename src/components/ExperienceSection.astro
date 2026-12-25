@@ -2,7 +2,7 @@
 import { experienceItems, type Highlight } from '../data/profile';
 
 const isRich = (h: Highlight): h is Exclude<Highlight, string> => typeof h !== 'string';
-const themes = ['t-forest', 't-slate', 't-forest', 't-slate'];
+const themes = ['t-forest', 't-white', 't-forest', 't-silver'];
 ---
 
 <section id="experience" class="section section--dark experience">
@@ -80,22 +80,46 @@ const themes = ['t-forest', 't-slate', 't-forest', 't-slate'];
   .experience { border-top: 1px solid var(--line-d); }
 
   .entry {
-    --c-bg: #0c1d16;
+    --c-bg: #12171a;
     --c-bd: rgba(255, 255, 255, 0.1);
-    --c-hi: #f3f5f2;
-    --c-mid: #b8c4bd;
-    --c-lo: #8ea096;
+    --c-hi: #f2f5f5;
+    --c-mid: #b9c4c4;
+    --c-lo: #8d9c9d;
     --c-org: var(--cream);
     --c-accent: var(--mint);
-    --c-chip-bg: rgba(2, 247, 186, 0.08);
-    --c-chip-bd: rgba(2, 247, 186, 0.3);
+    --c-chip-bg: rgba(53, 230, 176, 0.08);
+    --c-chip-bd: rgba(53, 230, 176, 0.3);
     --c-tile: rgba(255, 255, 255, 0.03);
     --c-tile-bd: rgba(255, 255, 255, 0.1);
-    --c-glow: rgba(2, 247, 186, 0.08);
+    --c-glow: rgba(53, 230, 176, 0.08);
   }
-  .t-slate {
-    --c-bg: #11231b;
-    --c-bd: rgba(255, 255, 255, 0.12);
+  .t-white {
+    --c-bg: #FFFFFF;
+    --c-bd: rgba(16, 22, 24, 0.14);
+    --c-hi: #101618;
+    --c-mid: #354445;
+    --c-lo: #52615F;
+    --c-org: #07544F;
+    --c-accent: #087568;
+    --c-chip-bg: rgba(7, 84, 79, 0.08);
+    --c-chip-bd: rgba(7, 84, 79, 0.24);
+    --c-tile: rgba(16, 22, 24, 0.035);
+    --c-tile-bd: rgba(16, 22, 24, 0.12);
+    --c-glow: rgba(7, 84, 79, 0.07);
+  }
+  .t-silver {
+    --c-bg: linear-gradient(135deg, #E8EDF1 0%, #CFD7DE 54%, #F2F5F7 100%);
+    --c-bd: rgba(37, 58, 79, 0.24);
+    --c-hi: #101820;
+    --c-mid: #35424D;
+    --c-lo: #52616D;
+    --c-org: #174A7C;
+    --c-accent: #0756A7;
+    --c-chip-bg: rgba(7, 86, 167, 0.09);
+    --c-chip-bd: rgba(7, 86, 167, 0.3);
+    --c-tile: rgba(255, 255, 255, 0.4);
+    --c-tile-bd: rgba(37, 58, 79, 0.18);
+    --c-glow: rgba(28, 110, 211, 0.12);
   }
 
   .timeline {
@@ -123,7 +147,7 @@ const themes = ['t-forest', 't-slate', 't-forest', 't-slate'];
     background: linear-gradient(180deg, var(--mint), var(--cream));
     transform-origin: top;
     transform: scaleY(var(--fill));
-    box-shadow: 0 0 12px rgba(2, 247, 186, 0.5);
+    box-shadow: 0 0 12px rgba(53, 230, 176, 0.5);
   }
 
   .entry { position: relative; }
@@ -140,7 +164,7 @@ const themes = ['t-forest', 't-slate', 't-forest', 't-slate'];
     transition: background-color 400ms ease, box-shadow 400ms ease;
   }
   @media (min-width: 768px) { .node { left: calc(-3rem + 0.9rem - 5px); } }
-  .entry.is-in .node { background: var(--mint); box-shadow: 0 0 0 5px rgba(2, 247, 186, 0.15); }
+  .entry.is-in .node { background: var(--mint); box-shadow: 0 0 0 5px rgba(53, 230, 176, 0.15); }
 
   .entry-card {
     position: relative;

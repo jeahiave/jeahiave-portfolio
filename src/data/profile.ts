@@ -434,4 +434,5 @@ export const caseStudyMeta: Record<string, { category: string; label?: string; l
   'proj-01-promarketa': { category: 'Automated Data Engineering', linkLabel: 'GitHub' },
   'proj-02-four-etl-pipelines': { category: 'Data Engineering / ETL', linkLabel: 'GitHub' },
   'proj-03-responsive-website': { category: 'Web Design & Development', linkLabel: 'Live Site' },
+  'proj-04-administrative-operations': { category: 'Digital Business Management', linkLabel: 'Read case study' },
 };
